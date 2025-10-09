@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use App\Helpers\ImageHelper;
 
 class Equipo extends Model
 {
@@ -54,5 +55,29 @@ class Equipo extends Model
     public function jugadoresActivos(): HasMany
     {
         return $this->hasMany(Jugador::class)->where('activo', true);
+    }
+
+    /**
+     * Obtener el escudo del equipo en Base64
+     */
+    public function getEscudoBase64Attribute(): string
+    {
+        return ImageHelper::getBase64WithPlaceholder(
+            $this->escudo, 
+            'public', 
+            ImageHelper::getEscudoPlaceholder()
+        );
+    }
+
+    /**
+     * Obtener la URL del escudo (para compatibilidad)
+     */
+    public function getEscudoUrlAttribute(): string
+    {
+        if (!$this->escudo) {
+            return '';
+        }
+        
+        return asset('storage/' . $this->escudo);
     }
 }

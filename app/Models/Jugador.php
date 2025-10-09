@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use App\Helpers\ImageHelper;
 
 class Jugador extends Model
 {
@@ -70,5 +71,29 @@ class Jugador extends Model
     public function scopePorPosicion($query, $posicion)
     {
         return $query->where('posicion', $posicion);
+    }
+
+    /**
+     * Obtener la foto del jugador en Base64
+     */
+    public function getFotoBase64Attribute(): string
+    {
+        return ImageHelper::getBase64WithPlaceholder(
+            $this->foto, 
+            'public', 
+            ImageHelper::getJugadorPlaceholder()
+        );
+    }
+
+    /**
+     * Obtener la URL de la foto (para compatibilidad)
+     */
+    public function getFotoUrlAttribute(): string
+    {
+        if (!$this->foto) {
+            return '';
+        }
+        
+        return asset('storage/' . $this->foto);
     }
 }

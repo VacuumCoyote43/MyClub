@@ -7,15 +7,9 @@
     <div class="card h-100 professional-card {{ !$jugador->activo ? 'inactive-player' : '' }}">
         <!-- Header con número de camiseta -->
         <div class="card-header-custom position-relative">
-            @if($jugador->foto)
-                <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
-                     class="player-photo" 
-                     alt="Foto de {{ $jugador->nombre_completo }}"> 
-            @else
-                <div class="player-photo-placeholder">
-                    <i class="fas fa-user"></i>
-                </div>
-            @endif
+            <img src="{{ $jugador->foto_base64 }}" 
+                 class="player-photo" 
+                 alt="Foto de {{ $jugador->nombre_completo }}">
             
             <!-- Número de camiseta -->
             @if($jugador->numero_camiseta)

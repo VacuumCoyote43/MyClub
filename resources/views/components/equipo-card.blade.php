@@ -2,11 +2,7 @@
 
 <div class="col-12 col-sm-6 col-lg-4 mb-4">
     <div class="equipo-card animate-slide-up position-relative overflow-hidden" 
-         @if($equipo->escudo) 
-         style="background-image: url('{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"
-         @else
-         style="background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);"
-         @endif>
+         style="background-image: url('{{ $equipo->escudo_base64 }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
         
         <!-- Overlay con opacidad para legibilidad -->
         <div class="position-absolute top-0 start-0 w-100 h-100" 
@@ -16,21 +12,12 @@
         <div class="card-body d-flex flex-column position-relative" style="z-index: 2;">
             <!-- Header con escudo pequeño -->
             <div class="d-flex align-items-center mb-3">
-                @if($equipo->escudo)
-                    <div class="me-3">
-                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" 
-                             alt="Escudo de {{ $equipo->nombre }}" 
-                             class="rounded-circle border border-2 border-white shadow-sm" 
-                             style="width: 50px; height: 50px; object-fit: cover;">
-                    </div>
-                @else
-                    <div class="me-3">
-                        <div class="rounded-circle border border-2 border-white shadow-sm bg-primary d-flex align-items-center justify-content-center" 
-                             style="width: 50px; height: 50px;">
-                            <i class="fas fa-shield-alt text-white"></i>
-                        </div>
-                    </div>
-                @endif
+                <div class="me-3">
+                    <img src="{{ $equipo->escudo_base64 }}" 
+                         alt="Escudo de {{ $equipo->nombre }}" 
+                         class="rounded-circle border border-2 border-white shadow-sm" 
+                         style="width: 50px; height: 50px; object-fit: cover;">
+                </div>
                 <div>
                     <h5 class="card-title mb-0 text-dark fw-bold">{{ $equipo->nombre }}</h5>
                     @if($equipo->ciudad)

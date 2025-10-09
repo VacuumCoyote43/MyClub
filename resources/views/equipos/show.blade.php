@@ -27,16 +27,10 @@
                     <div class="team-header-bg" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); padding: 30px;">
                         <div class="row align-items-center text-white">
                             <div class="col-md-3 text-center">
-                                @if($equipo->escudo)
-                                    <div class="team-logo-container">
-                                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" alt="Escudo de {{ $equipo->nombre }}" 
-                                             class="team-logo">
-                                    </div>
-                                @else
-                                    <div class="team-logo-placeholder">
-                                        <i class="fas fa-shield-alt fa-4x"></i>
-                                    </div>
-                                @endif
+                                <div class="team-logo-container">
+                                    <img src="{{ $equipo->escudo_base64 }}" alt="Escudo de {{ $equipo->nombre }}" 
+                                         class="team-logo">
+                                </div>
                             </div>
                             
                             <div class="col-md-6">

@@ -41,13 +41,11 @@
                 </div>
 
                 <div class="card-body">
-                    @if($jugador->foto)
-                        <div class="text-center mb-4">
-                            <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" alt="Foto actual" 
-                                 class="img-fluid rounded" style="max-height: 150px;">
-                            <p class="text-muted small mt-2">Foto actual</p>
-                        </div>
-                    @endif
+                    <div class="text-center mb-4">
+                        <img src="{{ $jugador->foto_base64 }}" alt="Foto actual" 
+                             class="img-fluid rounded" style="max-height: 150px;">
+                        <p class="text-muted small mt-2">Foto actual</p>
+                    </div>
 
                     <form action="{{ route('equipos.jugadores.update', [$equipo, $jugador]) }}" method="POST" enctype="multipart/form-data">
                         @csrf

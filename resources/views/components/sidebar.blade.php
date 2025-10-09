@@ -11,15 +11,9 @@
         
         <!-- Información del Equipo -->
         <div class="team-info" style="padding: 2rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
-            @if($equipo->escudo)
-                <div class="team-logo" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-                    <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
-                </div>
-            @else
-                <div class="team-logo d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); background: rgba(255,255,255,0.1);">
-                    <i class="fas fa-shield-alt fa-2x" style="color: white;"></i>
-                </div>
-            @endif
+            <div class="team-logo" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+                <img src="{{ $equipo->escudo_base64 }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
             
             <div class="team-name" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: white;">{{ $equipo->nombre }}</div>
             <div class="team-city" style="color: rgba(255,255,255,0.8); font-size: 0.9rem;">{{ $equipo->ciudad }}</div>

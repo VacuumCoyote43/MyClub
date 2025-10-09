@@ -47,14 +47,9 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-4 text-center">
-                            @if($jugador->foto)
-                                <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" alt="Foto de {{ $jugador->nombre_completo }}" 
-                                     class="img-fluid rounded mb-3" style="max-height: 300px;">
-                            @else
-                                <div class="bg-light rounded d-flex align-items-center justify-content-center mb-3" style="height: 300px;">
-                                    <i class="fas fa-user fa-4x text-muted"></i>
-                                </div>
-                            @endif
+                            <img src="{{ $jugador->foto_base64 }}" alt="Foto de {{ $jugador->nombre_completo }}" 
+                                 class="img-fluid rounded mb-3" style="max-height: 300px;">
+                        </div>
                             
                             <div class="mb-3">
                                 <span class="badge bg-primary fs-6">{{ $jugador->posicion }}</span>
