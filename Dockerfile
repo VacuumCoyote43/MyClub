@@ -7,6 +7,7 @@ RUN apt-get update && apt-get install -y \
     libjpeg-dev \
     libfreetype6-dev \
     libzip-dev \
+    libcurl4-openssl-dev \
     zip \
     unzip \
     git \
@@ -17,12 +18,12 @@ RUN apt-get update && apt-get install -y \
     pkg-config \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-configure zip \
+    && docker-php-ext-configure curl \
     && docker-php-ext-install gd pdo_mysql zip mbstring ctype curl dom fileinfo filter hash pcre session tokenizer xml \
     && pecl install redis \
     && docker-php-ext-enable redis \
     && a2enmod rewrite \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
-
 
 # 3️⃣ Instalar Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
