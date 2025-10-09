@@ -13,7 +13,7 @@
         <div class="team-info" style="padding: 2rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
             @if($equipo->escudo)
                 <div class="team-logo" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-                    <img src="{{ asset('storage/' . $equipo->escudo) }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
+                    <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
             @else
                 <div class="team-logo d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2); background: rgba(255,255,255,0.1);">

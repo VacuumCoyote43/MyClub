@@ -29,7 +29,7 @@
                             <div class="col-md-3 text-center">
                                 @if($equipo->escudo)
                                     <div class="team-logo-container">
-                                        <img src="{{ asset('storage/' . $equipo->escudo) }}" alt="Escudo de {{ $equipo->nombre }}" 
+                                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" alt="Escudo de {{ $equipo->nombre }}" 
                                              class="team-logo">
                                     </div>
                                 @else

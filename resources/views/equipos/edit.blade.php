@@ -33,7 +33,7 @@
                 <div class="card-body">
                     @if($equipo->escudo)
                         <div class="text-center mb-4">
-                            <img src="{{ asset('storage/' . $equipo->escudo) }}" alt="Escudo actual" 
+                            <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" alt="Escudo actual" 
                                  class="img-fluid rounded" style="max-height: 150px;">
                             <p class="text-muted small mt-2">Escudo actual</p>
                         </div>

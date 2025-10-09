@@ -3,7 +3,7 @@
 <div class="col-12 col-sm-6 col-lg-4 mb-4">
     <div class="equipo-card animate-slide-up position-relative overflow-hidden" 
          @if($equipo->escudo) 
-         style="background-image: url('{{ asset('storage/' . $equipo->escudo) }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"
+         style="background-image: url('{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}'); background-size: cover; background-position: center; background-repeat: no-repeat;"
          @else
          style="background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);"
          @endif>
@@ -18,7 +18,7 @@
             <div class="d-flex align-items-center mb-3">
                 @if($equipo->escudo)
                     <div class="me-3">
-                        <img src="{{ asset('storage/' . $equipo->escudo) }}" 
+                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $equipo->escudo)) }}" 
                              alt="Escudo de {{ $equipo->nombre }}" 
                              class="rounded-circle border border-2 border-white shadow-sm" 
                              style="width: 50px; height: 50px; object-fit: cover;">

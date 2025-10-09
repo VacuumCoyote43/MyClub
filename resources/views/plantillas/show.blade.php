@@ -112,7 +112,7 @@
                                 @endphp
                                 
                                 <!-- Campo de Fútbol -->
-                                <div class="field-container champions-formation" style="position: relative; background-image: url('{{ asset('images/fields/champions-field.svg') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 15px; padding: 30px; min-height: 400px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
+                                <div class="field-container champions-formation" style="position: relative; background-image: url('{{ base64_encode(Storage::disk('public')->get('images/fields/champions-field.svg')) }}'); background-size: cover; background-position: center; background-repeat: no-repeat; border-radius: 15px; padding: 30px; min-height: 400px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);">
                                     @if(count($posiciones) > 0)
                                         <!-- Formación Horizontal -->
                                         <div class="formation-horizontal">
@@ -123,11 +123,11 @@
                                                         <div class="champions-player-card">
                                                             <div class="player-photo-container">
                                                                 @if($posiciones['POR']->foto && file_exists(public_path('storage/' . $posiciones['POR']->foto)))
-                                                                    <img src="{{ asset('storage/' . $posiciones['POR']->foto) }}" 
+                                                                    <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $posiciones['POR']->foto)) }}" 
                                                                          alt="{{ $posiciones['POR']->nombre }}" 
                                                                          class="champions-photo">
                                                                 @else
-                                                                    <img src="{{ asset('images/fields/default-avatar.svg') }}" 
+                                                                    <img src="{{ base64_encode(Storage::disk('public')->get('images/fields/default-avatar.svg')) }}" 
                                                                          alt="Avatar por defecto" 
                                                                          class="champions-photo default-avatar">
                                                                 @endif
@@ -154,11 +154,11 @@
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
                                                                     @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
-                                                                        <img src="{{ asset('storage/' . $jugador->foto) }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
-                                                                        <img src="{{ asset('images/fields/default-avatar.svg') }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('images/fields/default-avatar.svg')) }}" 
                                                                              alt="Avatar por defecto" 
                                                                              class="champions-photo default-avatar">
                                                                     @endif
@@ -186,11 +186,11 @@
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
                                                                     @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
-                                                                        <img src="{{ asset('storage/' . $jugador->foto) }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
-                                                                        <img src="{{ asset('images/fields/default-avatar.svg') }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('images/fields/default-avatar.svg')) }}" 
                                                                              alt="Avatar por defecto" 
                                                                              class="champions-photo default-avatar">
                                                                     @endif
@@ -218,11 +218,11 @@
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
                                                                     @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
-                                                                        <img src="{{ asset('storage/' . $jugador->foto) }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
-                                                                        <img src="{{ asset('images/fields/default-avatar.svg') }}" 
+                                                                        <img src="{{ base64_encode(Storage::disk('public')->get('images/fields/default-avatar.svg')) }}" 
                                                                              alt="Avatar por defecto" 
                                                                              class="champions-photo default-avatar">
                                                                     @endif
@@ -259,11 +259,11 @@
                                     <div class="champions-player-card substitutes-card">
                                         <div class="player-photo-container">
                                             @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
-                                                <img src="{{ asset('storage/' . $jugador->foto) }}" 
+                                                <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
                                                      alt="{{ $jugador->nombre }}" 
                                                      class="champions-photo">
                                             @else
-                                                <img src="{{ asset('images/fields/default-avatar.svg') }}" 
+                                                <img src="{{ base64_encode(Storage::disk('public')->get('images/fields/default-avatar.svg')) }}" 
                                                      alt="Avatar por defecto" 
                                                      class="champions-photo default-avatar">
                                             @endif

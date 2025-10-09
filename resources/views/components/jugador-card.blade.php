@@ -8,9 +8,9 @@
         <!-- Header con número de camiseta -->
         <div class="card-header-custom position-relative">
             @if($jugador->foto)
-                <img src="{{ asset('storage/' . $jugador->foto) }}" 
+                <img src="{{ base64_encode(Storage::disk('public')->get('storage/' . $jugador->foto)) }}" 
                      class="player-photo" 
-                     alt="Foto de {{ $jugador->nombre_completo }}">
+                     alt="Foto de {{ $jugador->nombre_completo }}"> 
             @else
                 <div class="player-photo-placeholder">
                     <i class="fas fa-user"></i>
