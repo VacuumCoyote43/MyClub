@@ -310,7 +310,7 @@
                         </div>
                         <div class="col-md-6 text-md-end">
                             <p class="mb-0">
-                                Desarrollado con <i class="fas fa-heart heart"></i> usando Laravel
+                               Desarrollado por VacuumCoyote43 <a href="http://github.com/VacuumCoyote43" target="_blank"><i class="fab fa-github"></i></a>
                             </p>
                         </div>
                     </div>
