@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install -y \
     libpng-dev \
     libjpeg-dev \
     libfreetype6-dev \
+    libzip-dev \          # ✅ Agregado libzip-dev
     zip \
     unzip \
     git \
@@ -13,7 +14,9 @@ RUN apt-get update && apt-get install -y \
     libonig-dev \
     nodejs \
     npm \
+    pkg-config \          # ✅ Necesario para que configure detecte libzip
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-configure zip \   # ✅ Configurar extensión zip
     && docker-php-ext-install gd pdo_mysql zip mbstring ctype curl dom fileinfo filter hash pcre session tokenizer xml \
     && pecl install redis \
     && docker-php-ext-enable redis \
