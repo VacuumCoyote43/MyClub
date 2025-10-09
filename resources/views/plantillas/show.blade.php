@@ -153,7 +153,7 @@
                                                         @foreach($defensas as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
+                                                                    @if($jugador->foto )
                                                                         <img src="{{ $jugador->foto_base64 }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
@@ -185,7 +185,7 @@
                                                         @foreach($mediocampistas as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
+                                                                    @if($jugador->foto )
                                                                         <img src="{{ $jugador->foto_base64 }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
@@ -217,7 +217,7 @@
                                                         @foreach($delanteros as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
+                                                                    @if($jugador->foto )
                                                                         <img src="{{ $jugador->foto_base64 }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
@@ -258,7 +258,7 @@
                                 @foreach($jugadoresSuplentes as $jugador)
                                     <div class="champions-player-card substitutes-card">
                                         <div class="player-photo-container">
-                                            @if($jugador->foto && file_exists(public_path('storage/' . $jugador->foto)))
+                                            @if($jugador->foto )
                                                 <img src="{{ $jugador->foto_base64 }}" 
                                                      alt="{{ $jugador->nombre }}" 
                                                      class="champions-photo">
