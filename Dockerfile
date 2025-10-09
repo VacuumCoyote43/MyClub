@@ -17,8 +17,6 @@ RUN apt-get update && apt-get install -y \
     npm \
     pkg-config \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-configure zip \
-    && docker-php-ext-configure curl \
     && docker-php-ext-install gd pdo_mysql zip mbstring ctype curl dom fileinfo filter hash pcre session tokenizer xml \
     && pecl install redis \
     && docker-php-ext-enable redis \
@@ -28,24 +26,37 @@ RUN apt-get update && apt-get install -y \
 # 3️⃣ Instalar Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# 4️⃣ Copiar el proyecto al contenedor
+# 4️⃣ Configurar Apache para Laravel
+RUN echo '<VirtualHost *:80>\n\
+    DocumentRoot /var/www/html/public\n\
+    <Directory /var/www/html/public>\n\
+        AllowOverride All\n\
+        Require all granted\n\
+    </Directory>\n\
+</VirtualHost>' > /etc/apache2/sites-available/000-default.conf
+
+# 5️⃣ Copiar archivos de configuración primero (para mejor cache de Docker)
+COPY composer.json composer.lock package.json package-lock.json ./
+
+# 6️⃣ Instalar dependencias de PHP
+RUN composer install --optimize-autoloader --no-dev --no-interaction --no-scripts
+
+# 7️⃣ Copiar el resto del proyecto
 COPY . /var/www/html
 WORKDIR /var/www/html
 
-# 5️⃣ Instalar dependencias de Laravel
-RUN composer install --optimize-autoloader --no-dev --no-interaction
-
-# 6️⃣ Instalar dependencias de Node y construir frontend
-RUN npm ci \
+# 8️⃣ Instalar dependencias de Node y construir frontend
+RUN npm ci --only=production \
     && npm run build \
     && npm prune --omit=dev --ignore-scripts
 
-# 7️⃣ Permisos para storage y cache
-RUN chown -R www-data:www-data storage bootstrap/cache \
+# 9️⃣ Ejecutar scripts de Composer y configurar permisos
+RUN composer run-script post-autoload-dump \
+    && chown -R www-data:www-data storage bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-# 8️⃣ Exponer puerto 80
+# 🔟 Exponer puerto 80
 EXPOSE 80
 
-# 9️⃣ Comando para servir Laravel
+# 1️⃣1️⃣ Comando para servir Laravel
 CMD ["apache2-foreground"]

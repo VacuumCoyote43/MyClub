@@ -30,11 +30,6 @@ Route::middleware('auth')->group(function () {
     Route::get('equipos/{equipo}/jugadores', [JugadorController::class, 'index'])->name('equipos.jugadores.index');
     Route::post('equipos/{equipo}/jugadores/{jugador}/toggle-status', [JugadorController::class, 'toggleStatus'])->name('equipos.jugadores.toggle-status');
     
-    // Rutas de importación de jugadores desde Excel
-    Route::get('equipos/{equipo}/jugadores-import', [App\Http\Controllers\ExcelImportController::class, 'index'])->name('equipos.jugadores.import.index');
-    Route::get('equipos/{equipo}/jugadores-import/plantilla', [App\Http\Controllers\ExcelImportController::class, 'plantilla'])->name('equipos.jugadores.import.plantilla');
-    Route::post('equipos/{equipo}/jugadores-import', [App\Http\Controllers\ExcelImportController::class, 'import'])->name('equipos.jugadores.import.store');
-    Route::get('equipos/{equipo}/jugadores-import/{importacion}', [App\Http\Controllers\ExcelImportController::class, 'show'])->name('equipos.jugadores.import.show');
     
     
     // Rutas específicas de plantillas (antes del resource para evitar conflictos)

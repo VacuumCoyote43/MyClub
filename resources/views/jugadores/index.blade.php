@@ -36,9 +36,6 @@
                         <a href="{{ route('equipos.show', $equipo) }}" class="btn btn-outline-secondary me-2">
                             <i class="fas fa-arrow-left"></i> Volver al Equipo
                         </a>
-                        <a href="{{ route('equipos.jugadores.import.index', $equipo) }}" class="btn btn-info me-2">
-                            <i class="fas fa-file-excel"></i> Importar Excel
-                        </a>
                         <a href="{{ route('equipos.jugadores.create', $equipo) }}" class="btn btn-success">
                             <i class="fas fa-user-plus"></i> Nuevo Jugador
                         </a>

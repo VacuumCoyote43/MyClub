@@ -1,0 +1,53 @@
+# Archivos de desarrollo
+.env
+.env.local
+.env.example
+.env.testing
+
+# Directorios de dependencias
+node_modules
+vendor
+
+# Archivos de cache y logs
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+bootstrap/cache/*
+
+# Archivos de IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de Git
+.git
+.gitignore
+
+# Archivos de testing
+tests
+phpunit.xml
+.phpunit.result.cache
+
+# Archivos de documentación
+README.md
+*.md
+
+# Archivos de Docker
+Dockerfile
+.dockerignore
+docker-compose.yml
+docker-compose.yaml
+
+# Archivos de CI/CD
+.github
+.gitlab-ci.yml
+
+# Archivos temporales
+*.tmp
+*.temp

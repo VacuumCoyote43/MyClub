@@ -75,9 +75,6 @@
                 <a href="{{ route('equipos.jugadores.create', $equipo) }}" class="btn btn-success btn-sm" style="color: white; border-color: rgba(255,255,255,0.3);">
                     <i class="fas fa-user-plus me-1"></i>Agregar Jugador
                 </a>
-                <a href="{{ route('equipos.jugadores.import.index', $equipo) }}" class="btn btn-info btn-sm" style="color: white; border-color: rgba(255,255,255,0.3);">
-                    <i class="fas fa-file-excel me-1"></i>Importar Excel
-                </a>
                 <a href="{{ route('equipos.plantillas.create', $equipo) }}" class="btn btn-warning btn-sm" style="color: white; border-color: rgba(255,255,255,0.3);">
                     <i class="fas fa-plus me-1"></i>Nueva Plantilla
                 </a>
