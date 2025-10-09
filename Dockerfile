@@ -8,6 +8,8 @@ RUN apt-get update && apt-get install -y \
     libfreetype6-dev \
     libzip-dev \
     libcurl4-openssl-dev \
+    libxml2-dev \
+    libssl-dev \
     zip \
     unzip \
     git \
