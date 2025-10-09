@@ -1,0 +1,87 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Campo de fútbol estilo Champions League -->
+  <defs>
+    <!-- Patrón de fondo oscuro -->
+    <pattern id="darkPattern" patternUnits="userSpaceOnUse" width="40" height="40">
+      <rect width="40" height="40" fill="#0F172A"/>
+      <g opacity="0.1">
+        <line x1="0" y1="20" x2="40" y2="20" stroke="#1E293B" stroke-width="1"/>
+        <line x1="20" y1="0" x2="20" y2="40" stroke="#1E293B" stroke-width="1"/>
+        <circle cx="10" cy="10" r="2" fill="#334155"/>
+        <circle cx="30" cy="10" r="2" fill="#334155"/>
+        <circle cx="10" cy="30" r="2" fill="#334155"/>
+        <circle cx="30" cy="30" r="2" fill="#334155"/>
+      </g>
+    </pattern>
+    
+    <!-- Gradiente de fondo -->
+    <radialGradient id="fieldGradient" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" style="stop-color:#1E293B;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#0F172A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Fondo del campo -->
+  <rect width="800" height="600" fill="url(#darkPattern)"/>
+  <rect width="800" height="600" fill="url(#fieldGradient)" opacity="0.8"/>
+  
+  <!-- Líneas del campo -->
+  <g stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.3">
+    <!-- Bordes del campo -->
+    <rect x="50" y="50" width="700" height="500" rx="20" ry="20"/>
+    
+    <!-- Línea central -->
+    <line x1="400" y1="50" x2="400" y2="550"/>
+    
+    <!-- Círculo central -->
+    <circle cx="400" cy="300" r="80"/>
+    <circle cx="400" cy="300" r="4" fill="#ffffff"/>
+    
+    <!-- Área grande izquierda -->
+    <rect x="50" y="200" width="120" height="200"/>
+    <rect x="50" y="250" width="60" height="100"/>
+    <rect x="50" y="280" width="20" height="40"/>
+    
+    <!-- Área grande derecha -->
+    <rect x="630" y="200" width="120" height="200"/>
+    <rect x="690" y="250" width="60" height="100"/>
+    <rect x="730" y="280" width="20" height="40"/>
+    
+    <!-- Esquinas -->
+    <path d="M 50 50 Q 70 50 70 70" fill="none"/>
+    <path d="M 730 50 Q 750 50 750 70" fill="none"/>
+    <path d="M 50 530 Q 70 550 50 550" fill="none"/>
+    <path d="M 730 530 Q 750 550 750 550" fill="none"/>
+    
+    <!-- Arcos -->
+    <path d="M 50 280 Q 30 300 50 320" fill="none"/>
+    <path d="M 750 280 Q 770 300 750 320" fill="none"/>
+  </g>
+  
+  <!-- Efecto de luz central -->
+  <defs>
+    <radialGradient id="centerLight" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#centerLight)"/>
+  
+  <!-- Patrón de estrellas -->
+  <g fill="#ffffff" opacity="0.1">
+    <circle cx="100" cy="100" r="1"/>
+    <circle cx="200" cy="150" r="1"/>
+    <circle cx="300" cy="80" r="1"/>
+    <circle cx="500" cy="120" r="1"/>
+    <circle cx="600" cy="90" r="1"/>
+    <circle cx="700" cy="140" r="1"/>
+    <circle cx="150" cy="450" r="1"/>
+    <circle cx="250" cy="480" r="1"/>
+    <circle cx="350" cy="520" r="1"/>
+    <circle cx="550" cy="460" r="1"/>
+    <circle cx="650" cy="490" r="1"/>
+    <circle cx="750" cy="450" r="1"/>
+  </g>
+</svg>

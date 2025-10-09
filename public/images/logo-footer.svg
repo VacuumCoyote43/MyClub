@@ -1,0 +1,17 @@
+<svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Balón de fútbol pequeño -->
+  <circle cx="15" cy="15" r="12" fill="white" stroke="#6c757d" stroke-width="1"/>
+  
+  <!-- Patrón del balón simplificado -->
+  <path d="M15 3 L18 6 L18 9 L15 12 L12 9 L12 6 Z" fill="#6c757d"/>
+  <path d="M15 12 L18 15 L18 18 L15 21 L12 18 L12 15 Z" fill="#6c757d"/>
+  <path d="M3 15 L6 12 L9 12 L12 15 L9 18 L6 18 Z" fill="#6c757d"/>
+  <path d="M27 15 L24 18 L21 18 L18 15 L21 12 L24 12 Z" fill="#6c757d"/>
+  
+  <!-- Centro del balón -->
+  <circle cx="15" cy="15" r="1.5" fill="#6c757d"/>
+  
+  <!-- Texto MyClub pequeño -->
+  <text x="35" y="12" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#6c757d">MyClub</text>
+  <text x="35" y="25" font-family="Inter, sans-serif" font-size="8" font-weight="400" fill="#6c757d">Gestión de Fútbol</text>
+</svg>

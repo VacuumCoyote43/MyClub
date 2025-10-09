@@ -1,0 +1,96 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Campo de fútbol realista -->
+  <defs>
+    <!-- Patrón de césped -->
+    <pattern id="grassPattern" patternUnits="userSpaceOnUse" width="40" height="40">
+      <rect width="40" height="40" fill="#4CAF50"/>
+      <g opacity="0.3">
+        <line x1="0" y1="20" x2="40" y2="20" stroke="#45a049" stroke-width="1"/>
+        <line x1="20" y1="0" x2="20" y2="40" stroke="#45a049" stroke-width="1"/>
+        <circle cx="10" cy="10" r="2" fill="#2E7D32"/>
+        <circle cx="30" cy="10" r="2" fill="#2E7D32"/>
+        <circle cx="10" cy="30" r="2" fill="#2E7D32"/>
+        <circle cx="30" cy="30" r="2" fill="#2E7D32"/>
+      </g>
+    </pattern>
+    
+    <!-- Gradiente para el campo -->
+    <radialGradient id="fieldGradient" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" style="stop-color:#66BB6A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Fondo del campo -->
+  <rect width="800" height="600" fill="url(#grassPattern)"/>
+  <rect width="800" height="600" fill="url(#fieldGradient)" opacity="0.4"/>
+  
+  <!-- Líneas del campo -->
+  <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round">
+    <!-- Bordes del campo -->
+    <rect x="60" y="60" width="680" height="480" rx="30" ry="30"/>
+    
+    <!-- Línea central -->
+    <line x1="400" y1="60" x2="400" y2="540"/>
+    
+    <!-- Círculo central -->
+    <circle cx="400" cy="300" r="90"/>
+    <circle cx="400" cy="300" r="8" fill="#ffffff"/>
+    
+    <!-- Área grande izquierda -->
+    <rect x="60" y="180" width="140" height="240"/>
+    <rect x="60" y="240" width="80" height="120"/>
+    <rect x="60" y="270" width="30" height="60"/>
+    
+    <!-- Área grande derecha -->
+    <rect x="600" y="180" width="140" height="240"/>
+    <rect x="660" y="240" width="80" height="120"/>
+    <rect x="710" y="270" width="30" height="60"/>
+    
+    <!-- Esquinas -->
+    <path d="M 60 60 Q 80 60 80 80" fill="none"/>
+    <path d="M 720 60 Q 740 60 740 80" fill="none"/>
+    <path d="M 60 520 Q 80 540 60 540" fill="none"/>
+    <path d="M 720 520 Q 740 540 740 540" fill="none"/>
+    
+    <!-- Arcos -->
+    <path d="M 60 270 Q 40 300 60 330" fill="none"/>
+    <path d="M 740 270 Q 760 300 740 330" fill="none"/>
+  </g>
+  
+  <!-- Marcas del campo -->
+  <g fill="#ffffff" opacity="0.9">
+    <!-- Marcas de esquina -->
+    <circle cx="80" cy="80" r="4"/>
+    <circle cx="720" cy="80" r="4"/>
+    <circle cx="80" cy="520" r="4"/>
+    <circle cx="720" cy="520" r="4"/>
+    
+    <!-- Marcas de penalti -->
+    <circle cx="200" cy="300" r="4"/>
+    <circle cx="600" cy="300" r="4"/>
+    
+    <!-- Marcas de esquina del área -->
+    <circle cx="140" cy="180" r="3"/>
+    <circle cx="140" cy="420" r="3"/>
+    <circle cx="660" cy="180" r="3"/>
+    <circle cx="660" cy="420" r="3"/>
+  </g>
+  
+  <!-- Líneas de sombra para profundidad -->
+  <g stroke="#2E7D32" stroke-width="2" fill="none" opacity="0.3">
+    <line x1="60" y1="300" x2="740" y2="300"/>
+    <line x1="400" y1="60" x2="400" y2="540"/>
+  </g>
+  
+  <!-- Efecto de luz -->
+  <defs>
+    <radialGradient id="lightEffect" cx="30%" cy="30%" r="60%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.1" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#lightEffect)"/>
+</svg>

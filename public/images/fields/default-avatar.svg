@@ -1,0 +1,52 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Avatar por defecto estilo Champions League -->
+  <defs>
+    <!-- Gradiente dorado -->
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradiente azul oscuro -->
+    <linearGradient id="darkBlueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1E293B;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#334155;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#475569;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradiente de fondo -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#0F172A;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020617;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Fondo -->
+  <circle cx="60" cy="60" r="60" fill="url(#bgGradient)"/>
+  
+  <!-- Borde dorado -->
+  <circle cx="60" cy="60" r="58" fill="none" stroke="url(#goldGradient)" stroke-width="3"/>
+  
+  <!-- Círculo interno azul oscuro -->
+  <circle cx="60" cy="60" r="50" fill="url(#darkBlueGradient)"/>
+  
+  <!-- Icono de usuario -->
+  <g fill="#ffffff" opacity="0.8">
+    <!-- Cabeza -->
+    <circle cx="60" cy="45" r="12"/>
+    
+    <!-- Cuerpo -->
+    <path d="M 45 65 Q 45 75 60 75 Q 75 75 75 65 L 75 60 Q 75 55 70 55 L 50 55 Q 45 55 45 60 Z"/>
+  </g>
+  
+  <!-- Efecto de brillo -->
+  <circle cx="45" cy="35" r="6" fill="#FFD700" opacity="0.4"/>
+  
+  <!-- Patrón de estrellas -->
+  <g fill="#FFD700" opacity="0.4">
+    <polygon points="30,25 32,30 37,30 33,33 35,38 30,35 25,38 27,33 23,30 28,30" transform="scale(0.3)"/>
+    <polygon points="30,25 32,30 37,30 33,33 35,38 30,35 25,38 27,33 23,30 28,30" transform="scale(0.2) translate(200,80)"/>
+    <polygon points="30,25 32,30 37,30 33,33 35,38 30,35 25,38 27,33 23,30 28,30" transform="scale(0.25) translate(150,150)"/>
+  </g>
+</svg>

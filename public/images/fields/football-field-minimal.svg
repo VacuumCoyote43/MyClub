@@ -1,0 +1,70 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- Campo de fútbol minimalista -->
+  <defs>
+    <!-- Gradiente de césped -->
+    <linearGradient id="grassGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#66BB6A;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#4CAF50;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2E7D32;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Fondo del campo -->
+  <rect width="800" height="600" fill="url(#grassGradient)"/>
+  
+  <!-- Líneas del campo -->
+  <g stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round">
+    <!-- Bordes del campo -->
+    <rect x="50" y="50" width="700" height="500" rx="25" ry="25"/>
+    
+    <!-- Línea central -->
+    <line x1="400" y1="50" x2="400" y2="550"/>
+    
+    <!-- Círculo central -->
+    <circle cx="400" cy="300" r="80"/>
+    <circle cx="400" cy="300" r="6" fill="#ffffff"/>
+    
+    <!-- Área grande izquierda -->
+    <rect x="50" y="200" width="120" height="200"/>
+    <rect x="50" y="250" width="60" height="100"/>
+    <rect x="50" y="280" width="20" height="40"/>
+    
+    <!-- Área grande derecha -->
+    <rect x="630" y="200" width="120" height="200"/>
+    <rect x="690" y="250" width="60" height="100"/>
+    <rect x="730" y="280" width="20" height="40"/>
+    
+    <!-- Esquinas -->
+    <path d="M 50 50 Q 70 50 70 70" fill="none"/>
+    <path d="M 730 50 Q 750 50 750 70" fill="none"/>
+    <path d="M 50 530 Q 70 550 50 550" fill="none"/>
+    <path d="M 730 530 Q 750 550 750 550" fill="none"/>
+    
+    <!-- Arcos -->
+    <path d="M 50 280 Q 30 300 50 320" fill="none"/>
+    <path d="M 750 280 Q 770 300 750 320" fill="none"/>
+  </g>
+  
+  <!-- Marcas del campo -->
+  <g fill="#ffffff" opacity="0.8">
+    <!-- Marcas de esquina -->
+    <circle cx="70" cy="70" r="3"/>
+    <circle cx="730" cy="70" r="3"/>
+    <circle cx="70" cy="530" r="3"/>
+    <circle cx="730" cy="530" r="3"/>
+    
+    <!-- Marcas de penalti -->
+    <circle cx="170" cy="300" r="3"/>
+    <circle cx="630" cy="300" r="3"/>
+  </g>
+  
+  <!-- Efecto de luz sutil -->
+  <defs>
+    <radialGradient id="lightOverlay" cx="40%" cy="40%" r="50%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.05" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+  
+  <rect width="800" height="600" fill="url(#lightOverlay)"/>
+</svg>
