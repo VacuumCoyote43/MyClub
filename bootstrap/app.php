@@ -1,5 +1,10 @@
 <?php
 
+// Cargar configuración específica de Railway
+if (file_exists(__DIR__.'/../config/railway.php')) {
+    require_once __DIR__.'/../config/railway.php';
+}
+
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,7 +16,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Registrar middlewares globales
+        $middleware->web(append: [
+            \App\Http\Middleware\TrustProxies::class,
+            \App\Http\Middleware\ForceHttps::class,
+        ]);
+        
+        // Registrar middlewares de API si es necesario
+        $middleware->api(append: [
+            \App\Http\Middleware\TrustProxies::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
