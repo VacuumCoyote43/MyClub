@@ -10,9 +10,15 @@ RUN apt-get update && apt-get install -y \
     unzip \
     git \
     curl \
+    libonig-dev \
+    nodejs \
+    npm \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
-    && docker-php-ext-install gd pdo_mysql zip \
-    && a2enmod rewrite
+    && docker-php-ext-install gd pdo_mysql zip mbstring ctype curl dom fileinfo filter hash pcre session tokenizer xml \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
+    && a2enmod rewrite \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # 3️⃣ Instalar Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
@@ -24,11 +30,17 @@ WORKDIR /var/www/html
 # 5️⃣ Instalar dependencias de Laravel
 RUN composer install --optimize-autoloader --no-dev --no-interaction
 
-# 6️⃣ Permisos para storage y cache
-RUN chown -R www-data:www-data storage bootstrap/cache
+# 6️⃣ Instalar dependencias de Node y construir frontend
+RUN npm ci \
+    && npm run build \
+    && npm prune --omit=dev --ignore-scripts
 
-# 7️⃣ Exponer puerto 80
+# 7️⃣ Permisos para storage y cache
+RUN chown -R www-data:www-data storage bootstrap/cache \
+    && chmod -R 775 storage bootstrap/cache
+
+# 8️⃣ Exponer puerto 80
 EXPOSE 80
 
-# 8️⃣ Comando para servir Laravel
+# 9️⃣ Comando para servir Laravel
 CMD ["apache2-foreground"]
