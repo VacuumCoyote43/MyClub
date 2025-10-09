@@ -122,7 +122,7 @@
                                                     <div class="players-row">
                                                         <div class="champions-player-card">
                                                             <div class="player-photo-container">
-                                                                @if($posiciones['POR']->foto && file_exists(public_path('storage/' . $posiciones['POR']->foto)))
+                                                                @if($posiciones['POR']->foto)
                                                                     <img src="{{ $posiciones['POR']->foto_base64 }}" 
                                                                          alt="{{ $posiciones['POR']->nombre }}" 
                                                                          class="champions-photo">
