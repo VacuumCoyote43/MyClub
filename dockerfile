@@ -17,7 +17,7 @@ RUN apt-get update && apt-get install -y \
 # 3️⃣ Instalar Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# 4️⃣ Copiar el proyecto
+# 4️⃣ Copiar el proyecto al contenedor
 COPY . /var/www/html
 WORKDIR /var/www/html
 
