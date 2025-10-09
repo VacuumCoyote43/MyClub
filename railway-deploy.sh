@@ -15,6 +15,10 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force
 fi
 
+# Crear enlace simbólico de storage
+echo "🔗 Creando enlace simbólico de storage..."
+php artisan storage:link
+
 # Ejecutar migraciones
 echo "🗄️ Ejecutando migraciones..."
 php artisan migrate --force
