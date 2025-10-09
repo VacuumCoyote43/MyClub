@@ -15,6 +15,21 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --force
 fi
 
+# Crear directorios necesarios y configurar permisos
+echo "📁 Creando directorios de storage..."
+mkdir -p storage/app/public/escudos
+mkdir -p storage/app/public/jugadores
+mkdir -p storage/app/public/plantillas
+mkdir -p storage/framework/cache
+mkdir -p storage/framework/sessions
+mkdir -p storage/framework/views
+mkdir -p storage/logs
+
+# Configurar permisos
+echo "🔐 Configurando permisos..."
+chmod -R 775 storage
+chmod -R 775 bootstrap/cache
+
 # Crear enlace simbólico de storage
 echo "🔗 Creando enlace simbólico de storage..."
 php artisan storage:link

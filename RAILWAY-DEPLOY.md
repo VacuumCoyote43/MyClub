@@ -49,7 +49,7 @@ SESSION_DRIVER=file
 QUEUE_CONNECTION=sync
 
 # Archivos
-FILESYSTEM_DISK=public
+FILESYSTEM_DISK=railway
 
 # Logging
 LOG_CHANNEL=stack
@@ -84,6 +84,14 @@ Railway ejecutará automáticamente:
 - Confirma que `SESSION_SECURE_COOKIE=true`
 - Verifica que `SESSION_HTTP_ONLY=true`
 - Asegúrate de que `SESSION_SAME_SITE=lax`
+
+### Errores 403 Forbidden en archivos de storage
+- **Problema**: Los archivos en `/storage/` devuelven 403 Forbidden
+- **Solución**: El proyecto incluye múltiples soluciones:
+  - Middleware `ServeStorageFiles` para servir archivos directamente
+  - Ruta específica `/storage/{path}` para manejar archivos
+  - Configuración de disco `railway` optimizada para Railway
+  - Script de despliegue que crea directorios y configura permisos
 
 ### Problemas de Base de Datos
 - Railway proporciona automáticamente las variables de DB

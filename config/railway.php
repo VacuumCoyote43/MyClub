@@ -20,6 +20,9 @@ if (isset($_ENV['RAILWAY_ENVIRONMENT']) || isset($_ENV['RAILWAY_PROJECT_ID'])) {
         $_ENV['DB_CONNECTION'] = 'mysql';
     }
     
+    // Configurar filesystem para Railway
+    $_ENV['FILESYSTEM_DISK'] = 'railway';
+    
     // Configurar cache y sesiones para Railway
     $_ENV['CACHE_DRIVER'] = 'file';
     $_ENV['SESSION_DRIVER'] = 'file';

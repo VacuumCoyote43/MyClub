@@ -5,10 +5,30 @@ use App\Http\Controllers\JugadorController;
 use App\Http\Controllers\PlantillaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
     return redirect()->route('equipos.index');
 });
+
+// Ruta específica para servir archivos de storage
+Route::get('/storage/{path}', function ($path) {
+    $filePath = $path;
+    
+    // Verificar que el archivo existe
+    if (!Storage::disk('public')->exists($filePath)) {
+        abort(404);
+    }
+    
+    $file = Storage::disk('public')->get($filePath);
+    $mimeType = Storage::disk('public')->mimeType($filePath);
+    
+    return response($file, 200, [
+        'Content-Type' => $mimeType,
+        'Cache-Control' => 'public, max-age=31536000',
+        'Content-Disposition' => 'inline',
+    ]);
+})->where('path', '.*');
 
 Auth::routes();
 

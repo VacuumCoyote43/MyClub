@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\TrustProxies::class,
             \App\Http\Middleware\ForceHttps::class,
+            \App\Http\Middleware\ServeStorageFiles::class,
         ]);
         
         // Registrar middlewares de API si es necesario
