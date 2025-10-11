@@ -122,8 +122,8 @@
                                                     <div class="players-row">
                                                         <div class="champions-player-card">
                                                             <div class="player-photo-container">
-                                                                @if($posiciones['POR']->foto)
-                                                                    <img src="{{ $posiciones['POR']->foto_base64 }}" 
+                                                                @if($posiciones['POR']->foto_cloudinary)
+                                                                    <img src="{{ $posiciones['POR']->foto_url }}" 
                                                                          alt="{{ $posiciones['POR']->nombre }}" 
                                                                          class="champions-photo">
                                                                 @else
@@ -153,8 +153,8 @@
                                                         @foreach($defensas as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto )
-                                                                        <img src="{{ $jugador->foto_base64 }}" 
+                                                                    @if($jugador->foto_cloudinary )
+                                                                        <img src="{{ $jugador->foto_url }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
@@ -185,8 +185,8 @@
                                                         @foreach($mediocampistas as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto )
-                                                                        <img src="{{ $jugador->foto_base64 }}" 
+                                                                    @if($jugador->foto_cloudinary )
+                                                                        <img src="{{ $jugador->foto_url }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
@@ -217,8 +217,8 @@
                                                         @foreach($delanteros as $jugador)
                                                             <div class="champions-player-card">
                                                                 <div class="player-photo-container">
-                                                                    @if($jugador->foto )
-                                                                        <img src="{{ $jugador->foto_base64 }}" 
+                                                                    @if($jugador->foto_cloudinary )
+                                                                        <img src="{{ $jugador->foto_url }}" 
                                                                              alt="{{ $jugador->nombre }}" 
                                                                              class="champions-photo">
                                                                     @else
@@ -258,8 +258,8 @@
                                 @foreach($jugadoresSuplentes as $jugador)
                                     <div class="champions-player-card substitutes-card">
                                         <div class="player-photo-container">
-                                            @if($jugador->foto )
-                                                <img src="{{ $jugador->foto_base64 }}" 
+                                            @if($jugador->foto_cloudinary )
+                                                <img src="{{ $jugador->foto_url }}" 
                                                      alt="{{ $jugador->nombre }}" 
                                                      class="champions-photo">
                                             @else

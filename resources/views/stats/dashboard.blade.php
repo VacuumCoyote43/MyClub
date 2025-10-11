@@ -164,7 +164,7 @@
                                     <div class="card border-0 shadow-sm">
                                         <div class="card-body text-center">
                                             <div class="mb-3">
-                                                <img src="{{ $equipo->escudo_base64 }}" alt="{{ $equipo->nombre }}" 
+                                                <img src="{{ $equipo->escudo_url }}" alt="{{ $equipo->nombre }}" 
                                                      class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;">
                                             </div>
                                             <h6 class="card-title">{{ $equipo->nombre }}</h6>

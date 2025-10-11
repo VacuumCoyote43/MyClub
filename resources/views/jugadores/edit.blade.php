@@ -42,7 +42,7 @@
 
                 <div class="card-body">
                     <div class="text-center mb-4">
-                        <img src="{{ $jugador->foto_base64 }}" alt="Foto actual" 
+                        <img src="{{ $jugador->foto_url }}" alt="Foto actual" 
                              class="img-fluid rounded" style="max-height: 150px;">
                         <p class="text-muted small mt-2">Foto actual</p>
                     </div>
@@ -187,7 +187,7 @@
                             <input type="file" class="form-control @error('foto') is-invalid @enderror" 
                                    id="foto" name="foto" accept="image/*">
                             <div class="form-text">
-                                @if($jugador->foto)
+                                @if($jugador->foto_cloudinary)
                                     Deja vacío para mantener la foto actual. 
                                 @endif
                                 Formatos permitidos: JPG, PNG, GIF. Tamaño máximo: 2MB

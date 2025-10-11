@@ -27,7 +27,7 @@
                     <div class="row align-items-center">
                         <div class="col-md-8">
                             <div class="d-flex align-items-center">
-                                <img src="{{ $equipo->escudo_base64 }}" alt="{{ $equipo->nombre }}" 
+                                <img src="{{ $equipo->escudo_url }}" alt="{{ $equipo->nombre }}" 
                                      class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
                                 <div>
                                     <h1 class="display-6 mb-2 fw-bold">{{ $equipo->nombre }}</h1>
@@ -167,7 +167,7 @@
                                 <div class="card border-0 shadow-sm">
                                     <div class="card-body text-center">
                                         <div class="mb-3">
-                                            <img src="{{ $jugador->foto_base64 }}" alt="{{ $jugador->nombre_completo }}" 
+                                            <img src="{{ $jugador->foto_url }}" alt="{{ $jugador->nombre_completo }}" 
                                                  class="rounded-circle" style="width: 60px; height: 60px; object-fit: cover;">
                                         </div>
                                         <h6 class="card-title">{{ $jugador->nombre_completo }}</h6>

@@ -7,7 +7,7 @@
     <div class="card h-100 professional-card {{ !$jugador->activo ? 'inactive-player' : '' }}">
         <!-- Header con número de camiseta -->
         <div class="card-header-custom position-relative">
-            <img src="{{ $jugador->foto_base64 }}" 
+            <img src="{{ $jugador->foto_url }}" 
                  class="player-photo" 
                  alt="Foto de {{ $jugador->nombre_completo }}">
             

@@ -47,7 +47,7 @@
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-4 text-center">
-                            <img src="{{ $jugador->foto_base64 }}" alt="Foto de {{ $jugador->nombre_completo }}" 
+                            <img src="{{ $jugador->foto_url }}" alt="Foto de {{ $jugador->nombre_completo }}" 
                                  class="img-fluid rounded mb-3" style="max-height: 300px;">
                         </div>
                             
