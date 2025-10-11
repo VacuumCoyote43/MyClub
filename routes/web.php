@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
-    return redirect()->route('equipos.index');
+    return redirect()->route('public.competiciones.index');
 });
 
 // Ruta específica para servir archivos de storage
@@ -41,6 +41,20 @@ Route::get('/storage/{path}', function ($path) {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Rutas públicas para competiciones
+Route::prefix('public')->name('public.')->group(function () {
+    Route::get('competiciones', [App\Http\Controllers\PublicCompeticionController::class, 'index'])->name('competiciones.index');
+    Route::get('competiciones/{competicion}', [App\Http\Controllers\PublicCompeticionController::class, 'show'])->name('competiciones.show');
+    Route::get('competiciones/{competicion}/tabla-posiciones', [App\Http\Controllers\PublicCompeticionController::class, 'tablaPosiciones'])->name('competiciones.tabla-posiciones');
+    Route::get('competiciones/{competicion}/calendario', [App\Http\Controllers\PublicCompeticionController::class, 'calendario'])->name('competiciones.calendario');
+    Route::get('competiciones/{competicion}/partidos/{partido}', [App\Http\Controllers\PublicCompeticionController::class, 'partido'])->name('competiciones.partido');
+    Route::get('competiciones/{competicion}/estadisticas', [App\Http\Controllers\PublicCompeticionController::class, 'estadisticas'])->name('competiciones.estadisticas');
+    
+    // APIs públicas
+    Route::get('api/competiciones', [App\Http\Controllers\PublicCompeticionController::class, 'apiIndex'])->name('api.competiciones.index');
+    Route::get('api/competiciones/{competicion}', [App\Http\Controllers\PublicCompeticionController::class, 'apiShow'])->name('api.competiciones.show');
+});
 
 // Rutas protegidas por autenticación
 Route::middleware('auth')->group(function () {

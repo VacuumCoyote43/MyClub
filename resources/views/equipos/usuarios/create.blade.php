@@ -196,7 +196,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     // Auto-seleccionar permisos según el rol
     const roleSelect = document.getElementById('role');

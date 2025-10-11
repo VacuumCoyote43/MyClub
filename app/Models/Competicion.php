@@ -100,9 +100,9 @@ class Competicion extends Model
     public function tablaPosiciones()
     {
         return $this->equiposActivos()
-                    ->orderByDesc('puntos')
-                    ->orderByDesc('diferencia_goles')
-                    ->orderByDesc('goles_favor')
+                    ->orderByDesc('competicion_equipo.puntos')
+                    ->orderByDesc('competicion_equipo.diferencia_goles')
+                    ->orderByDesc('competicion_equipo.goles_favor')
                     ->get();
     }
 
@@ -123,13 +123,23 @@ class Competicion extends Model
     public function estadisticas(): array
     {
         $equipos = $this->equiposActivos();
-        $partidos = $this->partidos()->where('estado', 'jugado');
+        $partidosJugados = $this->partidos()->where('estado', 'jugado');
+        $partidosPendientes = $this->partidos()->where('estado', 'pendiente');
+        
+        // Calcular total de goles
+        $totalGoles = $partidosJugados->sum('goles_local') + $partidosJugados->sum('goles_visitante');
+        
+        // Calcular promedio de goles por partido
+        $partidosJugadosCount = $partidosJugados->count();
+        $promedioGolesPorPartido = $partidosJugadosCount > 0 ? round($totalGoles / $partidosJugadosCount, 2) : 0;
         
         return [
             'total_equipos' => $equipos->count(),
             'total_jornadas' => $this->jornadas()->count(),
-            'partidos_jugados' => $partidos->count(),
-            'partidos_pendientes' => $this->partidos()->where('estado', 'pendiente')->count(),
+            'partidos_jugados' => $partidosJugadosCount,
+            'partidos_pendientes' => $partidosPendientes->count(),
+            'total_goles' => $totalGoles,
+            'promedio_goles_por_partido' => $promedioGolesPorPartido,
             'jornadas_generadas' => $this->jornadas_generadas,
         ];
     }

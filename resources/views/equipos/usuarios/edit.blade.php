@@ -245,7 +245,7 @@
     @method('DELETE')
 </form>
 
-<script>
+<script type="module">
 function removeUser(userId, userName) {
     showConfirm(
         'Remover Usuario',

@@ -44,7 +44,7 @@
 
                 <div class="card-body">
                     @if(session('success'))
-                        <script>
+                        <script type="module">
                             document.addEventListener('DOMContentLoaded', function() {
                                 showSuccess('¡Éxito!', '{{ session('success') }}');
                             });
@@ -131,7 +131,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 function filterByPosition(posicion) {
     const sections = document.querySelectorAll('.position-section');
     const buttons = document.querySelectorAll('[onclick^="filterByPosition"]');

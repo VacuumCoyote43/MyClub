@@ -45,7 +45,7 @@
 </{{ $tag }}>
 
 @if($loading)
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     const buttons = document.querySelectorAll('[data-loading="true"]');
     buttons.forEach(button => {

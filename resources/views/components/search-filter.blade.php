@@ -38,7 +38,7 @@
 </div>
 
 @push('scripts')
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('searchInput');
     const filterSelect = document.getElementById('filterSelect');

@@ -195,7 +195,7 @@
     @method('DELETE')
 </form>
 
-<script>
+<script type="module">
 function deleteRecord(table, id) {
     if (confirm('¿Estás seguro de que quieres eliminar este registro? Esta acción no se puede deshacer.')) {
         const form = document.getElementById('delete-form');

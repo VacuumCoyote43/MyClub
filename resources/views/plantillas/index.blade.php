@@ -47,7 +47,7 @@
 
                 <div class="card-body">
                     @if(session('success'))
-                        <script>
+                        <script type="module">
                             document.addEventListener('DOMContentLoaded', function() {
                                 showSuccess('¡Éxito!', '{{ session('success') }}');
                             });
@@ -190,7 +190,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 function filterByFormat(formato) {
     const cards = document.querySelectorAll('.plantilla-card');
     const buttons = document.querySelectorAll('[onclick^="filterByFormat"]');

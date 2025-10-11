@@ -1,0 +1,574 @@
+/* ===========================================
+   ESTILOS PÚBLICOS PARA MYCLUB
+   =========================================== */
+
+/* Variables específicas para la versión pública */
+:root {
+    --public-primary: #667eea;
+    --public-secondary: #764ba2;
+    --public-success: #28a745;
+    --public-warning: #ffc107;
+    --public-danger: #dc3545;
+    --public-info: #17a2b8;
+    --public-light: #f8f9fa;
+    --public-dark: #343a40;
+}
+
+/* Layout público */
+.public-layout {
+    background-color: #f8f9fa;
+}
+
+.public-layout #app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header público */
+.public-header {
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+    position: relative;
+    z-index: 1030;
+}
+
+.public-header .navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.public-header .navbar-nav .nav-link {
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.public-header .navbar-nav .nav-link:hover {
+    color: #ffc107 !important;
+}
+
+/* Navbar específico para versión pública */
+.public-header .navbar {
+    position: relative;
+    z-index: 1030;
+}
+
+.public-header .navbar-nav {
+    position: relative;
+    z-index: 1031;
+}
+
+.public-header .dropdown {
+    position: relative;
+    z-index: 1032;
+}
+
+/* Dropdown menu específico para versión pública */
+.public-header .dropdown-menu {
+    z-index: 1050 !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    border: none;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+}
+
+.public-header .dropdown-item {
+    padding: 0.75rem 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 4px;
+    margin: 0.25rem;
+}
+
+.public-header .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: var(--public-primary);
+}
+
+.public-header .dropdown-item i {
+    margin-right: 0.5rem;
+    width: 16px;
+    text-align: center;
+}
+
+/* Asegurar que el dropdown se muestre correctamente */
+.public-header .dropdown-toggle::after {
+    margin-left: 0.5rem;
+}
+
+/* Estilos para el botón de usuario */
+.public-header .navbar-nav .nav-link.dropdown-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Main público */
+.public-main {
+    padding-top: 2rem;
+}
+
+/* Footer público */
+.public-footer {
+    margin-top: auto;
+    background: linear-gradient(135deg, #343a40 0%, #495057 100%);
+    flex-shrink: 0;
+}
+
+.public-footer .social-links a {
+    transition: transform 0.3s ease;
+}
+
+.public-footer .social-links a:hover {
+    transform: translateY(-2px);
+}
+
+/* Cards públicas */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+.card-header {
+    border-bottom: none;
+    font-weight: 600;
+}
+
+/* Gradientes para headers */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--public-primary) 0%, var(--public-secondary) 100%);
+    position: relative;
+    z-index: 1;
+}
+
+.bg-gradient-success {
+    background: linear-gradient(135deg, var(--public-success) 0%, #20c997 100%);
+}
+
+.bg-gradient-warning {
+    background: linear-gradient(135deg, var(--public-warning) 0%, #fd7e14 100%);
+}
+
+.bg-gradient-info {
+    background: linear-gradient(135deg, var(--public-info) 0%, #6f42c1 100%);
+}
+
+/* Botones públicos */
+.btn {
+    font-weight: 500;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--public-primary) 0%, var(--public-secondary) 100%);
+    border: none;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--public-success) 0%, #20c997 100%);
+    border: none;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, var(--public-warning) 0%, #fd7e14 100%);
+    border: none;
+    color: #000;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--public-info) 0%, #6f42c1 100%);
+    border: none;
+}
+
+/* Tablas públicas */
+.table {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+    color: #495057;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badges públicos */
+.badge {
+    font-weight: 500;
+    border-radius: 6px;
+}
+
+/* Estadísticas cards */
+.stats-card {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,.1);
+}
+
+.stats-card .card-body {
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.stats-card i {
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.stats-card h4 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.stats-card small {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Competición cards */
+.competicion-card {
+    transition: all 0.3s ease;
+}
+
+.competicion-card:hover {
+    transform: translateY(-8px);
+}
+
+.competicion-card .card-header {
+    background: linear-gradient(135deg, var(--public-primary) 0%, var(--public-secondary) 100%);
+    color: white;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+.competicion-card .card-footer {
+    background: transparent;
+    border-top: 1px solid #e9ecef;
+}
+
+/* Partido cards */
+.partido-card {
+    transition: all 0.3s ease;
+    padding: 1rem 0;
+}
+
+.partido-card:hover {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+/* Jornada cards */
+.jornada-card {
+    margin-bottom: 2rem;
+}
+
+.jornada-card .card-header {
+    background: linear-gradient(135deg, var(--public-primary) 0%, var(--public-secondary) 100%);
+    color: white;
+    border-radius: 8px 8px 0 0 !important;
+}
+
+/* Filtros */
+.filter-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Breadcrumbs públicos */
+.breadcrumb {
+    background: transparent;
+    padding: 0.75rem 0;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: #6c757d;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb-item a:hover {
+    color: var(--public-primary);
+}
+
+.breadcrumb-item.active {
+    color: #495057;
+    font-weight: 500;
+}
+
+/* Navegación de pestañas */
+.nav-tabs {
+    border-bottom: 2px solid #e9ecef;
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: #6c757d;
+    font-weight: 500;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+    border-color: transparent;
+    color: var(--public-primary);
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--public-primary);
+    background-color: transparent;
+    border-bottom: 3px solid var(--public-primary);
+}
+
+/* Gráficos */
+.chart-container {
+    position: relative;
+    height: 400px;
+    width: 100%;
+}
+
+/* Responsive específico para público */
+@media (max-width: 768px) {
+    .public-main {
+        padding-top: 1rem;
+    }
+    
+    .stats-card .card-body {
+        padding: 1.5rem 1rem;
+    }
+    
+    .stats-card h4 {
+        font-size: 2rem;
+    }
+    
+    .competicion-card .card-header h5 {
+        font-size: 1.1rem;
+    }
+    
+    .partido-card {
+        padding: 0.75rem 0;
+    }
+    
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn {
+        margin-bottom: 0.5rem;
+        border-radius: 8px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .public-header .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .public-header .navbar-nav .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+    }
+    
+    .stats-card h4 {
+        font-size: 1.8rem;
+    }
+    
+    .table {
+        font-size: 0.85rem;
+    }
+    
+    .table th,
+    .table td {
+        padding: 0.5rem 0.25rem;
+    }
+}
+
+/* Animaciones */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Efectos de hover para elementos interactivos */
+.hover-shadow {
+    transition: box-shadow 0.3s ease;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+}
+
+/* Estilos para estados de partidos */
+.estado-jugado {
+    color: var(--public-success);
+}
+
+.estado-pendiente {
+    color: var(--public-warning);
+}
+
+.estado-cancelado {
+    color: var(--public-danger);
+}
+
+.estado-aplazado {
+    color: var(--public-info);
+}
+
+/* Estilos para posiciones en tabla */
+.posicion-1 {
+    background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+    color: #000;
+}
+
+.posicion-2 {
+    background: linear-gradient(135deg, #c0c0c0 0%, #e8e8e8 100%);
+    color: #000;
+}
+
+.posicion-3 {
+    background: linear-gradient(135deg, #cd7f32 0%, #daa520 100%);
+    color: #000;
+}
+
+/* Estilos para equipos destacados */
+.equipo-destacado {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-left: 4px solid var(--public-primary);
+}
+
+/* Estilos para información adicional */
+.info-box {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.info-box h6 {
+    color: var(--public-primary);
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+/* Estilos para leyendas */
+.leyenda {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.leyenda .badge {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Estilos para acciones rápidas */
+.acciones-rapidas {
+    background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+}
+
+.acciones-rapidas h5 {
+    color: var(--public-primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilos para loading states */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--public-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para mensajes de estado */
+.mensaje-estado {
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+}
+
+.mensaje-estado.sin-datos {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    color: #6c757d;
+}
+
+.mensaje-estado.error {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+    border: 1px solid #f1aeb5;
+    color: #721c24;
+}
+
+.mensaje-estado.exito {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border: 1px solid #b8dacc;
+    color: #155724;
+}

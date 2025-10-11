@@ -218,7 +218,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 let selectedPlayers = [];
 
 // Configuración de opciones máximas por formato

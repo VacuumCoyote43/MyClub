@@ -231,7 +231,28 @@
                                                     </td>
                                                     <td>
                                                         @if($partido->ubicacion)
-                                                            <span>{{ $partido->ubicacion }}</span>
+                                                            <div>
+                                                                <span>{{ $partido->ubicacion }}</span>
+                                                                @if($partido->latitud && $partido->longitud)
+                                                                    <div class="mt-1">
+                                                                        <button type="button" 
+                                                                                class="btn btn-outline-info btn-sm" 
+                                                                                data-bs-toggle="modal" 
+                                                                                data-bs-target="#mapModal{{ $partido->id }}"
+                                                                                title="Ver ubicación">
+                                                                            <i class="fas fa-map-marker-alt"></i>
+                                                                        </button>
+                                                                        @if($partido->direccion_completa)
+                                                                            <a href="https://www.openstreetmap.org/directions?engine=osrm_car&route={{ $partido->latitud }},{{ $partido->longitud }}" 
+                                                                               target="_blank" 
+                                                                               class="btn btn-outline-primary btn-sm ms-1"
+                                                                               title="Como llegar">
+                                                                                <i class="fas fa-directions"></i>
+                                                                            </a>
+                                                                        @endif
+                                                                    </div>
+                                                                @endif
+                                                            </div>
                                                         @else
                                                             <span class="text-muted">No definida</span>
                                                         @endif
@@ -300,7 +321,7 @@
 @foreach($jornada->partidos as $partido)
     @if($partido->estado === 'pendiente')
         <div class="modal fade" id="resultadoModal{{ $partido->id }}" tabindex="-1">
-            <div class="modal-dialog">
+            <div class="modal-dialog modal-lg">
                 <div class="modal-content">
                     <form action="{{ route('admin.competiciones.actualizar-resultado', [$competicion, $partido]) }}" method="POST">
                         @csrf
@@ -351,4 +372,91 @@
         </div>
     @endif
 @endforeach
+
+<!-- Modales para mostrar ubicaciones -->
+@foreach($jornada->partidos as $partido)
+    @if($partido->latitud && $partido->longitud)
+        <div class="modal fade" id="mapModal{{ $partido->id }}" tabindex="-1" aria-labelledby="mapModalLabel{{ $partido->id }}" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="mapModalLabel{{ $partido->id }}">
+                            <i class="fas fa-map-marker-alt me-2"></i>Ubicación del Partido
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <h6>{{ $partido->equipoLocal->nombre }} vs {{ $partido->equipoVisitante->nombre }}</h6>
+                            @if($partido->ubicacion)
+                                <p class="text-muted mb-0">{{ $partido->ubicacion }}</p>
+                            @endif
+                            @if($partido->fecha_hora)
+                                <small class="text-muted">{{ $partido->fecha_hora->format('d/m/Y H:i') }}</small>
+                            @endif
+                        </div>
+                        <div id="map{{ $partido->id }}" style="height: 400px; border-radius: 8px;"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                        @if($partido->direccion_completa)
+                            <a href="https://www.openstreetmap.org/directions?engine=osrm_car&route={{ $partido->latitud }},{{ $partido->longitud }}" 
+                               target="_blank" class="btn btn-primary">
+                                <i class="fas fa-directions me-2"></i>Como llegar
+                            </a>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+@endforeach
+
+@push('scripts')
+<script>
+// Inicializar mapas en modales
+document.addEventListener('DOMContentLoaded', function() {
+    // Cargar Leaflet CSS
+    const cssLink = document.createElement('link');
+    cssLink.rel = 'stylesheet';
+    cssLink.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    cssLink.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    cssLink.crossOrigin = '';
+    document.head.appendChild(cssLink);
+
+    // Cargar Leaflet JS
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+    script.crossOrigin = '';
+    document.head.appendChild(script);
+    
+    script.onload = function() {
+        // Inicializar mapas cuando se abren los modales
+        @foreach($jornada->partidos as $partido)
+            @if($partido->latitud && $partido->longitud)
+                document.getElementById('mapModal{{ $partido->id }}').addEventListener('shown.bs.modal', function() {
+                    if (!window.map{{ $partido->id }}) {
+                        // Inicializar mapa Leaflet
+                        window.map{{ $partido->id }} = L.map('map{{ $partido->id }}').setView([{{ $partido->latitud }}, {{ $partido->longitud }}], 15);
+                        
+                        // Agregar capa de tiles
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                            maxZoom: 19
+                        }).addTo(window.map{{ $partido->id }});
+                        
+                        // Agregar marcador
+                        L.marker([{{ $partido->latitud }}, {{ $partido->longitud }}])
+                            .addTo(window.map{{ $partido->id }})
+                            .bindPopup('{{ $partido->equipoLocal->nombre }} vs {{ $partido->equipoVisitante->nombre }}')
+                            .openPopup();
+                    }
+                });
+            @endif
+        @endforeach
+    };
+});
+</script>
+@endpush
 @endsection

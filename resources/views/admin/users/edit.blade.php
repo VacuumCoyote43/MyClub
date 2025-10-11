@@ -274,7 +274,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 function generatePassword() {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*';
     let password = '';

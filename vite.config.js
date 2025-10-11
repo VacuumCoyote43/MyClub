@@ -6,7 +6,9 @@ export default defineConfig({
         laravel({
             input: [
                 'resources/sass/app.scss',
+                'resources/css/public.css',
                 'resources/js/app.js',
+                'resources/js/openstreetmap-picker.js',
             ],
             refresh: true,
         }),

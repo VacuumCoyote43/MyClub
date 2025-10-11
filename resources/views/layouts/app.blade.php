@@ -25,6 +25,7 @@
 
         <!-- Scripts -->
         @vite(['resources/sass/app.scss', 'resources/js/app.js'])
+        @stack('scripts')
         
         <!-- Football Theme CSS -->
         <link rel="stylesheet" href="{{ asset('css/football-theme.css') }}">
@@ -382,7 +383,7 @@
 
             <!-- Mensajes flash convertidos a SweetAlert2 -->
             @if(session('success'))
-                <script>
+                <script type="module">
                     document.addEventListener('DOMContentLoaded', function() {
                         showSuccess('¡Éxito!', '{{ session('success') }}');
                     });
@@ -390,7 +391,7 @@
             @endif
 
             @if(session('error'))
-                <script>
+                <script type="module">
                     document.addEventListener('DOMContentLoaded', function() {
                         showError('Error', '{{ session('error') }}');
                     });
@@ -398,7 +399,7 @@
             @endif
 
             @if(session('warning'))
-                <script>
+                <script type="module">
                     document.addEventListener('DOMContentLoaded', function() {
                         showInfo('Advertencia', '{{ session('warning') }}');
                     });
@@ -406,7 +407,7 @@
             @endif
 
             @if(session('info'))
-                <script>
+                <script type="module">
                     document.addEventListener('DOMContentLoaded', function() {
                         showInfo('Información', '{{ session('info') }}');
                     });
@@ -471,7 +472,7 @@
     @stack('scripts')
     
     <!-- JavaScript para funcionalidad móvil -->
-    <script>
+    <script type="module">
         function toggleSidebar() {
             const sidebar = document.getElementById('mobileSidebar');
             const overlay = document.getElementById('sidebarOverlay');
@@ -512,7 +513,7 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <!-- Configuración global de SweetAlert2 -->
-    <script>
+    <script type="module">
         // Configuración global de SweetAlert2
         window.Swal = Swal;
         
@@ -840,7 +841,7 @@
     <!-- Bootstrap JS -->
     
     <!-- Loader Script -->
-    <script>
+    <script type="module">
         // Ocultar loader cuando la página esté completamente cargada
         window.addEventListener('load', function() {
             const loader = document.getElementById('page-loader');

@@ -198,7 +198,7 @@
 
 <!-- Modal para crear jornada -->
 <div class="modal fade" id="crearJornadaModal" tabindex="-1" aria-labelledby="crearJornadaModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
             <form action="{{ route('admin.competiciones.crear-jornada-manual', $competicion) }}" method="POST">
                 @csrf
@@ -243,7 +243,7 @@
 <!-- Modales para crear partidos en cada jornada -->
 @foreach($competicion->jornadas as $jornada)
 <div class="modal fade" id="crearPartidoModal{{ $jornada->id }}" tabindex="-1" aria-labelledby="crearPartidoModalLabel{{ $jornada->id }}" aria-hidden="true">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <form action="{{ route('admin.competiciones.crear-partido-manual', [$competicion, $jornada]) }}" method="POST">
                 @csrf
@@ -287,9 +287,11 @@
                         </div>
                         <div class="col-md-6">
                             <div class="mb-3">
-                                <label for="ubicacion" class="form-label">Ubicación</label>
-                                <input type="text" class="form-control" id="ubicacion" name="ubicacion" 
-                                       placeholder="Campo, estadio, etc.">
+                                <label class="form-label">Ubicación del Partido</label>
+                                <x-maps-location-picker 
+                                    height="500px"
+                                    :showSearch="true"
+                                    :showCurrentLocation="true" />
                             </div>
                         </div>
                     </div>
@@ -306,7 +308,7 @@
 </div>
 @endforeach
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     // Validar que los equipos sean diferentes
     const equipoLocalSelects = document.querySelectorAll('select[name="equipo_local_id"]');
@@ -339,4 +341,8 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
+
+@push('scripts')
+@vite(['resources/js/openstreetmap-picker.js'])
+@endpush
 @endsection

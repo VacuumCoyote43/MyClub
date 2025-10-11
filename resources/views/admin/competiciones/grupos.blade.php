@@ -243,7 +243,7 @@
 </div>
 @endforeach
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     // Auto-uppercase para nombres de grupos
     const nombreInput = document.getElementById('nombre');

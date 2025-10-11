@@ -22,7 +22,7 @@
 
                 <div class="card-body">
                     @if(session('success'))
-                        <script>
+                        <script type="module">
                             document.addEventListener('DOMContentLoaded', function() {
                                 showSuccess('¡Éxito!', '{{ session('success') }}');
                             });

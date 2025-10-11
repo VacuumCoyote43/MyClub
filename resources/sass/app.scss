@@ -6,3 +6,7 @@
 
 // Bootstrap
 @import 'bootstrap/scss/bootstrap';
+
+.modal-xl {
+    max-width: 1200px !important;
+}

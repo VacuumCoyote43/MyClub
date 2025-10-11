@@ -156,13 +156,16 @@ class JornadaController extends Controller
 
         // Verificar que no exista ya un partido entre estos equipos en esta jornada
         $partidoExistente = $jornada->partidos()
-            ->where(function($query) use ($request) {
-                $query->where('equipo_local_id', $request->equipo_local_id)
-                      ->where('equipo_visitante_id', $request->equipo_visitante_id);
-            })
-            ->orWhere(function($query) use ($request) {
-                $query->where('equipo_local_id', $request->equipo_visitante_id)
-                      ->where('equipo_visitante_id', $request->equipo_local_id);
+            ->where('competicion_id', $competicion->id)
+            ->where(function($q) use ($request) {
+                $q->where(function($query) use ($request) {
+                    $query->where('equipo_local_id', $request->equipo_local_id)
+                          ->where('equipo_visitante_id', $request->equipo_visitante_id);
+                })
+                ->orWhere(function($query) use ($request) {
+                    $query->where('equipo_local_id', $request->equipo_visitante_id)
+                          ->where('equipo_visitante_id', $request->equipo_local_id);
+                });
             })
             ->exists();
 

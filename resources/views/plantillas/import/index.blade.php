@@ -46,7 +46,7 @@
 
                 <div class="card-body">
                     @if(session('success'))
-                        <script>
+                        <script type="module">
                             document.addEventListener('DOMContentLoaded', function() {
                                 showSuccess('¡Éxito!', '{{ session('success') }}');
                             });
@@ -54,7 +54,7 @@
                     @endif
 
                     @if(session('error'))
-                        <script>
+                        <script type="module">
                             document.addEventListener('DOMContentLoaded', function() {
                                 showError('Error', '{{ session('error') }}');
                             });
@@ -170,7 +170,7 @@
 </div>
 
 @push('scripts')
-<script>
+<script type="module">
 function filtrarPlantillas() {
     const formato = document.getElementById('filtro-formato').value;
     const categoria = document.getElementById('filtro-categoria').value;

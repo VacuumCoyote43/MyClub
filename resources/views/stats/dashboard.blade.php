@@ -199,7 +199,7 @@
 <!-- Chart.js -->
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     // Colores para los gráficos
     const colors = {

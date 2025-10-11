@@ -277,7 +277,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     const fechaInicio = document.getElementById('fecha_inicio');
     const fechaFin = document.getElementById('fecha_fin');
