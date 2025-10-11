@@ -66,7 +66,7 @@
                                         <span class="badge bg-success">Exitoso</span>
                                     </td>
                                     <td>
-                                        <button class="btn btn-outline-primary btn-sm" onclick="showLogDetails('images:migrate-to-cloudinary')">
+                                        <button class="btn btn-outline-primary btn-sm showLogDetails" onclick="showLogDetails('images:migrate-to-cloudinary')">
                                             <i class="fas fa-eye"></i> Ver Log
                                         </button>
                                     </td>
@@ -260,7 +260,7 @@
 @endsection
 
 @section('scripts')
-<script>
+<script type="module">
 function showLogDetails(command) {
     // Simular contenido del log
     const logContent = `[${new Date().toISOString()}] local.INFO: Ejecutando comando Artisan desde interfaz web {"command":"${command}","options":[],"background":false,"user_id":{{ Auth::id() }},"user_name":"{{ Auth::user()->name }}"}

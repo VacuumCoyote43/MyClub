@@ -203,7 +203,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 function refreshTables() {
     window.location.reload();
 }

@@ -14,6 +14,11 @@
                     <p class="text-muted mb-0">{{ $competicion->nombre }}</p>
                 </div>
                 <div class="btn-group" role="group">
+                    @if($competicion->formato === 'grupos' || $competicion->formato === 'mixto')
+                        <a href="{{ route('admin.competiciones.grupos', $competicion) }}" class="btn btn-warning">
+                            <i class="fas fa-layer-group me-2"></i>Gestionar Grupos
+                        </a>
+                    @endif
                     <a href="{{ route('admin.competiciones.show', $competicion) }}" class="btn btn-info">
                         <i class="fas fa-eye me-2"></i>Ver Competición
                     </a>

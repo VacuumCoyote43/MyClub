@@ -234,7 +234,7 @@ body[data-theme="dark"] {
 }
 </style>
 
-<script>
+<script type="module">
 // Modo oscuro
 const darkSwitch = document.getElementById('darkSwitch');
 

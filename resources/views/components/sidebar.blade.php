@@ -12,7 +12,7 @@
         <!-- Información del Equipo -->
         <div class="team-info" style="padding: 2rem; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.1);">
             <div class="team-logo" style="width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255,255,255,0.3); margin: 0 auto 1rem; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-                <img src="{{ $equipo->escudo_url }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
+                <img src="{{ $equipo->escudo_url ?: asset('images/escudo-default.png') }}" alt="Escudo de {{ $equipo->nombre }}" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover;">
             </div>
             
             <div class="team-name" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; color: white;">{{ $equipo->nombre }}</div>
@@ -20,7 +20,7 @@
         </div>
 
         <!-- Estadísticas -->
-        <div class="stats" style="padding: 0.5rem; display: flex; justify-content: space-around; text-align: center;">
+        <div class="stats" style="padding: 0.2rem; display: flex; justify-content: space-around; text-align: center;">
             <div class="stat-item" style="flex: 1;">
                 <div class="stat-number me-2" style="font-size: 1.5rem; font-weight: 700; color: #FF9800;">{{ $equipo->jugadores()->count() }}</div>
                 <div class="stat-label" style="font-size: 0.8rem; color: rgba(255,255,255,0.9); text-transform: uppercase; letter-spacing: 0.5px;">Jugadores</div>

@@ -200,7 +200,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 let selectedPlayers = [];
 let currentFormato = '';
 

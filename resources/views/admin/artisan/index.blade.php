@@ -2,6 +2,10 @@
 
 @section('title', 'Panel de Comandos Artisan')
 
+@push('scripts')
+    @vite('resources/js/artisan/index.js')
+@endpush
+
 @section('content')
 <div class="container-fluid">
     <div class="row">
@@ -11,7 +15,7 @@
                     <i class="fas fa-terminal me-2"></i>Panel de Comandos Artisan
                 </h1>
                 <div>
-                    <button type="button" class="btn btn-outline-primary" onclick="refreshCommands()">
+                    <button type="button" class="btn btn-outline-primary refreshCommands">
                         <i class="fas fa-sync-alt"></i> Actualizar
                     </button>
                     <a href="{{ route('admin.artisan.history') }}" class="btn btn-outline-secondary">
@@ -40,34 +44,34 @@
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h6 class="mb-0 text-dark">{{ $command }}</h6>
                                     <div class="badge-container">
-                                        @if($info['safe'])
+                                        @if(isset($info['safe']) && $info['safe'])
                                             <span class="badge bg-success">Seguro</span>
                                         @else
                                             <span class="badge bg-warning">Cuidado</span>
                                         @endif
-                                        @if($info['background'] ?? false)
+                                        @if(isset($info['background']) && $info['background'])
                                             <span class="badge bg-info">Fondo</span>
                                         @endif
                                     </div>
                                 </div>
-                                <p class="text-muted small mb-2">{{ $info['description'] }}</p>
+                                <p class="text-muted small mb-2">{{ $info['description'] ?? '' }}</p>
                                 
                                 <div class="command-actions">
-                                    @if($info['has_dry_run'] ?? false)
-                                        <button type="button" class="btn btn-outline-info btn-sm me-2" 
-                                                onclick="executeCommand('{{ $command }}', {dry_run: true})">
+                                    @if(isset($info['has_dry_run']) && $info['has_dry_run'])
+                                        <button type="button" class="btn btn-outline-info btn-sm me-2 executeCommand" 
+                                                data-command="{{ $command }}" data-options='{ "dry_run": true }'>
                                             <i class="fas fa-eye"></i> Dry Run
                                         </button>
                                     @endif
                                     
-                                    <button type="button" class="btn btn-primary btn-sm me-2" 
-                                            onclick="executeCommand('{{ $command }}')">
+                                    <button type="button" class="btn btn-primary btn-sm me-2 executeCommand" 
+                                            data-command="{{ $command }}" data-options="{}">
                                         <i class="fas fa-play"></i> Ejecutar
                                     </button>
                                     
-                                    @if($info['background'] ?? false)
-                                        <button type="button" class="btn btn-secondary btn-sm" 
-                                                onclick="executeCommand('{{ $command }}', {}, true)">
+                                    @if(isset($info['background']) && $info['background'])
+                                        <button type="button" class="btn btn-secondary btn-sm executeCommand" 
+                                                data-command="{{ $command }}" data-options="{}" data-background="true">
                                             <i class="fas fa-clock"></i> Fondo
                                         </button>
                                     @endif
@@ -103,7 +107,7 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
-                <button type="button" class="btn btn-primary" onclick="copyOutput()">
+                <button type="button" class="btn btn-primary copyOutput">
                     <i class="fas fa-copy"></i> Copiar
                 </button>
             </div>
@@ -113,115 +117,3 @@
 
 @endsection
 
-<script>
-let currentOutput = '';
-
-function showAlert(message, type = 'info') {
-    const alertContainer = document.getElementById('alert-container');
-    const alertId = 'alert-' + Date.now();
-    
-    const alertHtml = `
-        <div id="${alertId}" class="alert alert-${type} alert-dismissible fade show" role="alert">
-            ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    `;
-    
-    alertContainer.innerHTML = alertHtml;
-    
-    // Auto-dismiss after 5 seconds
-    setTimeout(() => {
-        const alert = document.getElementById(alertId);
-        if (alert) {
-            alert.remove();
-        }
-    }, 5000);
-}
-
-function executeCommand(command, options = {}, background = false) {
-    showAlert(`Ejecutando comando: <strong>${command}</strong>`, 'info');
-    
-    const data = {
-        command: command,
-        options: options,
-        background: background,
-        _token: '{{ csrf_token() }}'
-    };
-    
-    fetch('{{ route("admin.artisan.execute") }}', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRF-TOKEN': '{{ csrf_token() }}'
-        },
-        body: JSON.stringify(data)
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.success) {
-            showAlert(`Comando <strong>${command}</strong> ejecutado exitosamente`, 'success');
-            
-            if (data.background) {
-                showAlert('Comando ejecutándose en segundo plano', 'info');
-            } else {
-                showCommandResult(command, data);
-            }
-        } else {
-            showAlert(`Error ejecutando comando <strong>${command}</strong>: ${data.error}`, 'danger');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showAlert(`Error de conexión: ${error.message}`, 'danger');
-    });
-}
-
-function showCommandResult(command, result) {
-    document.getElementById('executed-command').textContent = command;
-    document.getElementById('exit-code').textContent = result.exit_code;
-    
-    const statusBadge = document.getElementById('command-status');
-    if (result.success) {
-        statusBadge.textContent = 'Exitoso';
-        statusBadge.className = 'badge bg-success';
-    } else {
-        statusBadge.textContent = 'Error';
-        statusBadge.className = 'badge bg-danger';
-    }
-    
-    currentOutput = result.output || result.error || 'Sin salida';
-    document.getElementById('output-content').textContent = currentOutput;
-    
-    const modal = new bootstrap.Modal(document.getElementById('resultModal'));
-    modal.show();
-}
-
-function copyOutput() {
-    navigator.clipboard.writeText(currentOutput).then(() => {
-        showAlert('Salida copiada al portapapeles', 'success');
-    }).catch(err => {
-        console.error('Error copying to clipboard:', err);
-        showAlert('Error copiando al portapapeles', 'danger');
-    });
-}
-
-function refreshCommands() {
-    location.reload();
-}
-
-// Confirmación para comandos peligrosos
-document.addEventListener('DOMContentLoaded', function() {
-    const dangerButtons = document.querySelectorAll('button[onclick*="executeCommand"]');
-    dangerButtons.forEach(button => {
-        const onclick = button.getAttribute('onclick');
-        if (onclick.includes('images:migrate-to-cloudinary') || onclick.includes('images:cleanup-local')) {
-            button.addEventListener('click', function(e) {
-                if (!confirm('¿Estás seguro de que quieres ejecutar este comando? Esta acción puede afectar datos importantes.')) {
-                    e.preventDefault();
-                    return false;
-                }
-            });
-        }
-    });
-});
-</script>

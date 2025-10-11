@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
-    return redirect()->route('equipos.index');
+    return redirect()->route('public.competiciones.index');
 });
 
 // Ruta específica para servir archivos de storage
@@ -41,6 +41,20 @@ Route::get('/storage/{path}', function ($path) {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// Rutas públicas para competiciones
+Route::prefix('public')->name('public.')->group(function () {
+    Route::get('competiciones', [App\Http\Controllers\PublicCompeticionController::class, 'index'])->name('competiciones.index');
+    Route::get('competiciones/{competicion}', [App\Http\Controllers\PublicCompeticionController::class, 'show'])->name('competiciones.show');
+    Route::get('competiciones/{competicion}/tabla-posiciones', [App\Http\Controllers\PublicCompeticionController::class, 'tablaPosiciones'])->name('competiciones.tabla-posiciones');
+    Route::get('competiciones/{competicion}/calendario', [App\Http\Controllers\PublicCompeticionController::class, 'calendario'])->name('competiciones.calendario');
+    Route::get('competiciones/{competicion}/partidos/{partido}', [App\Http\Controllers\PublicCompeticionController::class, 'partido'])->name('competiciones.partido');
+    Route::get('competiciones/{competicion}/estadisticas', [App\Http\Controllers\PublicCompeticionController::class, 'estadisticas'])->name('competiciones.estadisticas');
+    
+    // APIs públicas
+    Route::get('api/competiciones', [App\Http\Controllers\PublicCompeticionController::class, 'apiIndex'])->name('api.competiciones.index');
+    Route::get('api/competiciones/{competicion}', [App\Http\Controllers\PublicCompeticionController::class, 'apiShow'])->name('api.competiciones.show');
+});
 
 // Rutas protegidas por autenticación
 Route::middleware('auth')->group(function () {
@@ -153,7 +167,24 @@ Route::middleware('auth')->group(function () {
             Route::post('admin/competiciones/{competicion}/inscribir-equipo', [CompeticionController::class, 'inscribirEquipo'])->name('admin.competiciones.inscribir-equipo');
             Route::delete('admin/competiciones/{competicion}/equipos/{equipo}', [CompeticionController::class, 'desinscribirEquipo'])->name('admin.competiciones.desinscribir-equipo');
             Route::post('admin/competiciones/{competicion}/generar-jornadas', [CompeticionController::class, 'generarJornadas'])->name('admin.competiciones.generar-jornadas');
+            Route::post('admin/competiciones/{competicion}/regenerar-jornadas', [CompeticionController::class, 'regenerarJornadas'])->name('admin.competiciones.regenerar-jornadas');
+            Route::delete('admin/competiciones/{competicion}/limpiar-jornadas', [CompeticionController::class, 'limpiarJornadas'])->name('admin.competiciones.limpiar-jornadas');
             Route::post('admin/competiciones/{competicion}/partidos/{partido}/actualizar-resultado', [CompeticionController::class, 'actualizarResultado'])->name('admin.competiciones.actualizar-resultado');
+            
+            // Rutas de grupos
+            Route::get('admin/competiciones/{competicion}/grupos', [CompeticionController::class, 'grupos'])->name('admin.competiciones.grupos');
+            Route::post('admin/competiciones/{competicion}/grupos', [CompeticionController::class, 'crearGrupo'])->name('admin.competiciones.crear-grupo');
+            Route::post('admin/competiciones/{competicion}/grupos/{grupo}/asignar-equipo', [CompeticionController::class, 'asignarEquipoAGrupo'])->name('admin.competiciones.asignar-equipo-grupo');
+            Route::delete('admin/competiciones/{competicion}/grupos/{grupo}/equipos/{equipo}', [CompeticionController::class, 'removerEquipoDeGrupo'])->name('admin.competiciones.remover-equipo-grupo');
+            
+            // Rutas de gestión manual de jornadas
+            Route::get('admin/competiciones/{competicion}/jornadas-manual', [CompeticionController::class, 'jornadasManual'])->name('admin.competiciones.jornadas-manual');
+            Route::post('admin/competiciones/{competicion}/jornadas-manual', [CompeticionController::class, 'crearJornadaManual'])->name('admin.competiciones.crear-jornada-manual');
+            Route::post('admin/competiciones/{competicion}/jornadas-manual/{jornada}/partidos', [CompeticionController::class, 'crearPartidoManual'])->name('admin.competiciones.crear-partido-manual');
+            Route::delete('admin/competiciones/{competicion}/jornadas-manual/{jornada}', [CompeticionController::class, 'eliminarJornada'])->name('admin.competiciones.eliminar-jornada');
+            Route::delete('admin/competiciones/{competicion}/partidos/{partido}', [CompeticionController::class, 'eliminarPartido'])->name('admin.competiciones.eliminar-partido');
+            Route::put('admin/competiciones/{competicion}/jornadas-manual/{jornada}', [CompeticionController::class, 'editarJornada'])->name('admin.competiciones.editar-jornada');
+            Route::put('admin/competiciones/{competicion}/partidos-manual/{partido}', [CompeticionController::class, 'editarPartido'])->name('admin.competiciones.editar-partido');
         });
 
         // Rutas de jornadas (solo para administradores)

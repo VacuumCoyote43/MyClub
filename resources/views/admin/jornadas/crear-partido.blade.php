@@ -115,16 +115,11 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="mb-3">
-                                            <label for="ubicacion" class="form-label">Ubicación</label>
-                                            <input type="text" 
-                                                   class="form-control @error('ubicacion') is-invalid @enderror" 
-                                                   id="ubicacion" 
-                                                   name="ubicacion" 
-                                                   value="{{ old('ubicacion', $competicion->ubicacion) }}" 
-                                                   placeholder="Campo, estadio, etc.">
-                                            @error('ubicacion')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
+                                            <label class="form-label">Ubicación del Partido</label>
+                                            <x-maps-location-picker 
+                                                height="250px"
+                                                :showSearch="true"
+                                                :showCurrentLocation="true" />
                                         </div>
                                     </div>
                                 </div>
@@ -218,7 +213,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 document.addEventListener('DOMContentLoaded', function() {
     const equipoLocal = document.getElementById('equipo_local_id');
     const equipoVisitante = document.getElementById('equipo_visitante_id');
@@ -242,4 +237,8 @@ document.addEventListener('DOMContentLoaded', function() {
     fechaHora.min = fechaMinima.toISOString().slice(0, 16);
 });
 </script>
+
+@push('scripts')
+@vite(['resources/js/openstreetmap-picker.js'])
+@endpush
 @endsection
