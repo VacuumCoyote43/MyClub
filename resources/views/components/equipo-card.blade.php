@@ -2,7 +2,7 @@
 
 <div class="col-12 col-sm-6 col-lg-4 mb-4">
     <div class="equipo-card animate-slide-up position-relative overflow-hidden" 
-         style="background-image: url('{{ $equipo->escudo_url }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+         style="background-image: url('{{ $equipo->escudo_url ?: asset('images/escudo-default.png') }}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
         
         <!-- Overlay con opacidad para legibilidad -->
         <div class="position-absolute top-0 start-0 w-100 h-100" 
@@ -13,7 +13,7 @@
             <!-- Header con escudo pequeño -->
             <div class="d-flex align-items-center mb-3">
                 <div class="me-3">
-                    <img src="{{ $equipo->escudo_url }}" 
+                    <img src="{{ $equipo->escudo_url ?: asset('images/escudo-default.png') }}" 
                          alt="Escudo de {{ $equipo->nombre }}" 
                          class="rounded-circle border border-2 border-white shadow-sm" 
                          style="width: 50px; height: 50px; object-fit: cover;">

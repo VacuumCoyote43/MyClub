@@ -28,7 +28,7 @@
                         <div class="row align-items-center text-white">
                             <div class="col-md-3 text-center">
                                 <div class="team-logo-container">
-                                    <img src="{{ $equipo->escudo_url }}" alt="Escudo de {{ $equipo->nombre }}" 
+                                    <img src="{{ $equipo->escudo_url ?: asset('images/escudo-default.png') }}" alt="Escudo de {{ $equipo->nombre }}" 
                                          class="team-logo">
                                 </div>
                             </div>

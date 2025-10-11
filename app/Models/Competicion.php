@@ -79,6 +79,14 @@ class Competicion extends Model
     }
 
     /**
+     * Relación con los grupos
+     */
+    public function grupos(): HasMany
+    {
+        return $this->hasMany(Grupo::class)->orderBy('orden');
+    }
+
+    /**
      * Obtener equipos activos
      */
     public function equiposActivos()

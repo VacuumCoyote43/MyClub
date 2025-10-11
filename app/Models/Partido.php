@@ -18,7 +18,6 @@ class Partido extends Model
         'titulo',
         'descripcion',
         'fecha_hora',
-        'ubicacion',
         'lugar',
         'estado',
         'goles_local',
@@ -301,11 +300,11 @@ class Partido extends Model
     }
 
     /**
-     * Accessor para compatibilidad con lugar
+     * Accessor para compatibilidad con ubicacion
      */
-    public function getLugarAttribute(): ?string
+    public function getUbicacionAttribute(): ?string
     {
-        return $this->ubicacion;
+        return $this->lugar;
     }
 
     /**
@@ -333,11 +332,11 @@ class Partido extends Model
     }
 
     /**
-     * Mutator para compatibilidad con lugar
+     * Mutator para compatibilidad con ubicacion
      */
-    public function setLugarAttribute($value): void
+    public function setUbicacionAttribute($value): void
     {
-        $this->attributes['ubicacion'] = $value;
+        $this->attributes['lugar'] = $value;
     }
 
     /**
