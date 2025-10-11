@@ -38,6 +38,15 @@
             <i class="fas fa-shield-alt me-2"></i>Mis Equipos
         </a>
 
+        <!-- Enlaces de Competiciones para Entrenadores -->
+        <a href="{{ route('entrenador.competiciones.index') }}" class="nav-link {{ request()->routeIs('entrenador.competiciones.*') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
+            <i class="fas fa-trophy me-2"></i>Mis Competiciones
+        </a>
+        
+        <a href="{{ route('entrenador.competiciones.calendario') }}" class="nav-link {{ request()->routeIs('entrenador.competiciones.calendario') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
+            <i class="fas fa-calendar-alt me-2"></i>Calendario
+        </a>
+
         @if($equipo)
             <a href="{{ route('equipos.show', $equipo) }}" class="nav-link {{ request()->routeIs('equipos.show') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
                 <i class="fas fa-info-circle me-2"></i>Información
@@ -49,6 +58,15 @@
             
             <a href="{{ route('equipos.plantillas.index', $equipo) }}" class="nav-link {{ request()->routeIs('equipos.plantillas.*') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
                 <i class="fas fa-clipboard-list me-2"></i>Plantillas
+            </a>
+            
+            <a href="{{ route('equipos.plantillas.historial.index', $equipo) }}" class="nav-link {{ request()->routeIs('equipos.plantillas.historial.*') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
+                <i class="fas fa-history me-2"></i>Historial
+            </a>
+            
+            
+            <a href="{{ route('equipos.usuarios.index', $equipo) }}" class="nav-link {{ request()->routeIs('equipos.usuarios.*') ? 'active' : '' }}" style="color: white; padding: 0.75rem 1.5rem; transition: all 0.3s ease; border-left: 3px solid transparent; font-weight: 500; text-decoration: none;">
+                <i class="fas fa-users me-2"></i>Usuarios
             </a>
         @endif
 

@@ -23,6 +23,27 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $user = auth()->user();
+        $equipos = $user->getAllEquipos();
+        
+        // Calcular estadísticas
+        $totalEquipos = $equipos->count();
+        $totalJugadores = $equipos->sum(function($equipo) {
+            return $equipo->jugadores()->count();
+        });
+        $totalPlantillas = $equipos->sum(function($equipo) {
+            return $equipo->plantillas()->count();
+        });
+        $totalPlantillasActivas = $equipos->sum(function($equipo) {
+            return $equipo->plantillas()->where('activa', true)->count();
+        });
+        
+        return view('home', compact(
+            'equipos',
+            'totalEquipos',
+            'totalJugadores',
+            'totalPlantillas',
+            'totalPlantillasActivas'
+        ));
     }
 }

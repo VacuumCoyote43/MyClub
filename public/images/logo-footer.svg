@@ -12,6 +12,6 @@
   <circle cx="15" cy="15" r="1.5" fill="#6c757d"/>
   
   <!-- Texto MyClub pequeño -->
-  <text x="35" y="12" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#6c757d">MyClub</text>
-  <text x="35" y="25" font-family="Inter, sans-serif" font-size="8" font-weight="400" fill="#6c757d">Gestión de Fútbol</text>
+  <text x="35" y="12" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="white">MyClub</text>
+  <text x="35" y="25" font-family="Inter, sans-serif" font-size="8" font-weight="400" fill="white">Gestión de Fútbol</text>
 </svg>

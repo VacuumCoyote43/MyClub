@@ -4,10 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Equipo;
 use App\Models\Plantilla;
+use App\Traits\RegistraHistorialPlantilla;
 use Illuminate\Http\Request;
 
 class PlantillaController extends Controller
 {
+    use RegistraHistorialPlantilla;
+
     public function __construct()
     {
         $this->middleware('auth');
@@ -78,7 +81,10 @@ class PlantillaController extends Controller
             return back()->withErrors(['alineacion' => "Debes seleccionar exactamente {$totalPosiciones} jugadores para esta formación."])->withInput();
         }
 
-        Plantilla::create($data);
+        $plantilla = Plantilla::create($data);
+        
+        // Registrar en historial
+        $this->registrarCreacion($plantilla);
 
         return redirect()->route('equipos.plantillas.index', $equipo)->with('success', 'Plantilla creada exitosamente.');
     }
@@ -158,7 +164,21 @@ class PlantillaController extends Controller
             return back()->withErrors(['alineacion' => "Debes seleccionar exactamente {$totalPosiciones} jugadores para esta formación."])->withInput();
         }
 
+        // Guardar datos anteriores para el historial
+        $datosAnteriores = [
+            'nombre' => $plantilla->nombre,
+            'formato' => $plantilla->formato,
+            'alineacion' => $plantilla->alineacion,
+            'suplentes' => $plantilla->suplentes,
+            'fecha_partido' => $plantilla->fecha_partido,
+            'rival' => $plantilla->rival,
+            'competencia' => $plantilla->competencia,
+        ];
+
         $plantilla->update($request->all());
+        
+        // Registrar en historial
+        $this->registrarEdicion($plantilla, $datosAnteriores);
 
         return redirect()->route('equipos.plantillas.show', [$equipo, $plantilla])->with('success', 'Plantilla actualizada exitosamente.');
     }
@@ -174,6 +194,9 @@ class PlantillaController extends Controller
             abort(404);
         }
 
+        // Registrar en historial antes de eliminar
+        $this->registrarEliminacion($plantilla);
+        
         $plantilla->delete();
 
         return redirect()->route('equipos.plantillas.index', $equipo)->with('success', 'Plantilla eliminada exitosamente.');
@@ -191,6 +214,9 @@ class PlantillaController extends Controller
         }
 
         $plantilla->activar();
+        
+        // Registrar en historial
+        $this->registrarActivacion($plantilla);
 
         return redirect()->back()->with('success', 'Plantilla activada exitosamente.');
     }

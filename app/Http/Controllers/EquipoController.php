@@ -6,6 +6,7 @@ use App\Models\Equipo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Services\CloudinaryService;
 
 class EquipoController extends Controller
 {
@@ -19,7 +20,7 @@ class EquipoController extends Controller
      */
     public function index()
     {
-        $equipos = Auth::user()->equipos()->withCount(['jugadores', 'plantillas'])->get();
+        $equipos = Auth::user()->getAllEquipos();
         return view('equipos.index', compact('equipos'));
     }
 
@@ -53,9 +54,19 @@ class EquipoController extends Controller
         // Manejar subida de escudo
         if ($request->hasFile('escudo')) {
             $escudo = $request->file('escudo');
-            $nombreArchivo = time() . '_' . $escudo->getClientOriginalName();
-            $rutaEscudo = $escudo->storeAs('escudos', $nombreArchivo, 'public');
-            $data['escudo'] = $rutaEscudo;
+            $cloudinaryService = app(CloudinaryService::class);
+            
+            // Intentar subir a Cloudinary primero
+            $cloudinaryResult = $cloudinaryService->uploadEscudo($escudo, $data['nombre']);
+            
+            if ($cloudinaryResult['success']) {
+                $data['escudo_cloudinary'] = $cloudinaryResult['public_id'];
+            } else {
+                // Fallback al sistema local si Cloudinary falla
+                $nombreArchivo = time() . '_' . $escudo->getClientOriginalName();
+                $rutaEscudo = $escudo->storeAs('escudos', $nombreArchivo, 'public');
+                $data['escudo'] = $rutaEscudo;
+            }
         }
 
         Equipo::create($data);
@@ -105,15 +116,30 @@ class EquipoController extends Controller
 
         // Manejar subida de escudo
         if ($request->hasFile('escudo')) {
+            $cloudinaryService = app(CloudinaryService::class);
+            
             // Eliminar escudo anterior si existe
-            if ($equipo->escudo) {
+            if ($equipo->escudo_cloudinary) {
+                $cloudinaryService->deleteImage($equipo->escudo_cloudinary);
+            } elseif ($equipo->escudo) {
                 Storage::disk('public')->delete($equipo->escudo);
             }
             
             $escudo = $request->file('escudo');
-            $nombreArchivo = time() . '_' . $escudo->getClientOriginalName();
-            $rutaEscudo = $escudo->storeAs('escudos', $nombreArchivo, 'public');
-            $data['escudo'] = $rutaEscudo;
+            
+            // Intentar subir a Cloudinary primero
+            $cloudinaryResult = $cloudinaryService->uploadEscudo($escudo, $data['nombre']);
+            
+            if ($cloudinaryResult['success']) {
+                $data['escudo_cloudinary'] = $cloudinaryResult['public_id'];
+                $data['escudo'] = null; // Limpiar el campo local
+            } else {
+                // Fallback al sistema local si Cloudinary falla
+                $nombreArchivo = time() . '_' . $escudo->getClientOriginalName();
+                $rutaEscudo = $escudo->storeAs('escudos', $nombreArchivo, 'public');
+                $data['escudo'] = $rutaEscudo;
+                $data['escudo_cloudinary'] = null; // Limpiar el campo Cloudinary
+            }
         }
 
         $equipo->update($data);

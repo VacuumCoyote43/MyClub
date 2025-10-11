@@ -79,7 +79,6 @@ body {
 }
 
 .card:hover {
-    transform: translateY(-4px);
     box-shadow: var(--shadow-heavy);
 }
 
@@ -158,6 +157,12 @@ body {
     transition: all 0.3s ease;
     border: 1px solid rgba(255,255,255,0.2);
     backdrop-filter: blur(10px);
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
 .stats-card:hover {
@@ -166,19 +171,22 @@ body {
 }
 
 .stats-card .icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
     background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-light) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    flex-shrink: 0;
 }
 
 .stats-card .number {
-    font-size: 2.5rem;
+    font-size: 2rem;
     font-weight: 700;
     color: var(--primary-green);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+    flex-shrink: 0;
+    line-height: 1;
 }
 
 .stats-card .label {
@@ -186,7 +194,121 @@ body {
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 1px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    line-height: 1.2;
+}
+
+/* Cards de gráficos con altura fija */
+.stats-chart-card {
+    height: 450px !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.stats-chart-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.stats-chart-card canvas {
+    flex: 1;
+    max-height: 250px;
+    height: 250px !important;
+}
+
+.stats-chart-card .list-group {
+    flex: 1;
+    overflow-y: auto;
+    max-height: 280px;
+}
+
+/* Page Loader */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-green-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader-content {
+    text-align: center;
+    color: white;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.loader-logo {
+    margin-bottom: 2rem;
+    animation: pulse 2s infinite;
+}
+
+.loader-spinner {
+    margin-bottom: 1.5rem;
+}
+
+.loader-spinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+    border-color: rgba(255, 255, 255, 0.3);
+    border-right-color: white;
+    animation: spin 1s linear infinite;
+}
+
+.loader-text p {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: white;
+}
+
+.loader-text small {
+    color: rgba(255, 255, 255, 0.8);
     font-size: 0.9rem;
+}
+
+/* Animaciones del loader */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 /* Sidebar futbolero */
@@ -967,6 +1089,7 @@ body {
 
 /* Layout de altura completa */
 html, body {
+    height: 100%;
     margin: 0;
     padding: 0;
 }
@@ -1430,7 +1553,6 @@ main {
 }
 
 .template-card:hover {
-    transform: translateY(-4px);
     box-shadow: var(--shadow-medium);
     border-color: var(--primary-green);
 }

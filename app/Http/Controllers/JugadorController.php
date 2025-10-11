@@ -7,6 +7,7 @@ use App\Models\Jugador;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Services\CloudinaryService;
 
 class JugadorController extends Controller
 {
@@ -62,9 +63,20 @@ class JugadorController extends Controller
         // Manejar subida de foto
         if ($request->hasFile('foto')) {
             $foto = $request->file('foto');
-            $nombreArchivo = time() . '_' . $foto->getClientOriginalName();
-            $rutaFoto = $foto->storeAs('jugadores', $nombreArchivo, 'public');
-            $data['foto'] = $rutaFoto;
+            $cloudinaryService = app(CloudinaryService::class);
+            
+            // Intentar subir a Cloudinary primero
+            $jugadorNombre = $data['nombre'] . ' ' . $data['apellido'];
+            $cloudinaryResult = $cloudinaryService->uploadJugador($foto, $jugadorNombre);
+            
+            if ($cloudinaryResult['success']) {
+                $data['foto_cloudinary'] = $cloudinaryResult['public_id'];
+            } else {
+                // Fallback al sistema local si Cloudinary falla
+                $nombreArchivo = time() . '_' . $foto->getClientOriginalName();
+                $rutaFoto = $foto->storeAs('jugadores', $nombreArchivo, 'public');
+                $data['foto'] = $rutaFoto;
+            }
         }
 
         Jugador::create($data);
@@ -129,15 +141,31 @@ class JugadorController extends Controller
 
         // Manejar subida de foto
         if ($request->hasFile('foto')) {
+            $cloudinaryService = app(CloudinaryService::class);
+            
             // Eliminar foto anterior si existe
-            if ($jugador->foto) {
+            if ($jugador->foto_cloudinary) {
+                $cloudinaryService->deleteImage($jugador->foto_cloudinary);
+            } elseif ($jugador->foto) {
                 Storage::disk('public')->delete($jugador->foto);
             }
             
             $foto = $request->file('foto');
-            $nombreArchivo = time() . '_' . $foto->getClientOriginalName();
-            $rutaFoto = $foto->storeAs('jugadores', $nombreArchivo, 'public');
-            $data['foto'] = $rutaFoto;
+            $jugadorNombre = $data['nombre'] . ' ' . $data['apellido'];
+            
+            // Intentar subir a Cloudinary primero
+            $cloudinaryResult = $cloudinaryService->uploadJugador($foto, $jugadorNombre);
+            
+            if ($cloudinaryResult['success']) {
+                $data['foto_cloudinary'] = $cloudinaryResult['public_id'];
+                $data['foto'] = null; // Limpiar el campo local
+            } else {
+                // Fallback al sistema local si Cloudinary falla
+                $nombreArchivo = time() . '_' . $foto->getClientOriginalName();
+                $rutaFoto = $foto->storeAs('jugadores', $nombreArchivo, 'public');
+                $data['foto'] = $rutaFoto;
+                $data['foto_cloudinary'] = null; // Limpiar el campo Cloudinary
+            }
         }
 
         $jugador->update($data);
