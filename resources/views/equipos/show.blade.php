@@ -165,7 +165,7 @@
                 <!-- Pestaña de Jugadores -->
                 <div class="tab-pane fade show active" id="jugadores" role="tabpanel">
                     <div class="card border-0 shadow-sm">
-                        <div class="card-header bg-white border-0 pb-0">
+                        <div class="card-header bg-white border-0">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0 fw-bold">Jugadores del Equipo</h5>
                                 <a href="{{ route('equipos.jugadores.create', $equipo) }}" class="btn btn-success btn-sm">

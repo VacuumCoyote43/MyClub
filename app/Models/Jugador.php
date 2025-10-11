@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use App\Helpers\ImageHelper;
+use App\Services\CloudinaryService;
 
 class Jugador extends Model
 {
@@ -23,6 +24,7 @@ class Jugador extends Model
         'pie_dominante',
         'biografia',
         'foto',
+        'foto_cloudinary',
         'activo',
     ];
 
@@ -78,6 +80,16 @@ class Jugador extends Model
      */
     public function getFotoBase64Attribute(): string
     {
+        // Priorizar Cloudinary si está disponible
+        if ($this->foto_cloudinary) {
+            $cloudinaryService = app(CloudinaryService::class);
+            $url = $cloudinaryService->getJugadorUrl($this->foto_cloudinary);
+            if ($url) {
+                return $url;
+            }
+        }
+        
+        // Fallback al sistema local
         return ImageHelper::getBase64WithPlaceholder(
             $this->foto, 
             'public', 
@@ -90,6 +102,38 @@ class Jugador extends Model
      */
     public function getFotoUrlAttribute(): string
     {
+        // Priorizar Cloudinary si está disponible
+        if ($this->foto_cloudinary) {
+            $cloudinaryService = app(CloudinaryService::class);
+            $url = $cloudinaryService->getJugadorUrl($this->foto_cloudinary);
+            if ($url) {
+                return $url;
+            }
+        }
+        
+        // Fallback al sistema local
+        if (!$this->foto) {
+            return '';
+        }
+        
+        return asset('storage/' . $this->foto);
+    }
+
+    /**
+     * Obtener URL de la foto en tamaño thumbnail
+     */
+    public function getFotoThumbUrlAttribute(): string
+    {
+        // Priorizar Cloudinary si está disponible
+        if ($this->foto_cloudinary) {
+            $cloudinaryService = app(CloudinaryService::class);
+            $url = $cloudinaryService->getJugadorUrl($this->foto_cloudinary, 'thumb');
+            if ($url) {
+                return $url;
+            }
+        }
+        
+        // Fallback al sistema local
         if (!$this->foto) {
             return '';
         }

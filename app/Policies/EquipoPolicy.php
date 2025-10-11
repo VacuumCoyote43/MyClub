@@ -21,7 +21,18 @@ class EquipoPolicy
      */
     public function view(User $user, Equipo $equipo): bool
     {
-        return $user->id === $equipo->user_id;
+        // El propietario puede ver
+        if ($user->id === $equipo->user_id) {
+            return true;
+        }
+        
+        // Los usuarios compartidos también pueden ver
+        $usuarioCompartido = $equipo->usuariosCompartidos()->where('user_id', $user->id)->exists();
+        if ($usuarioCompartido) {
+            return true;
+        }
+        
+        return false;
     }
 
     /**
@@ -37,7 +48,18 @@ class EquipoPolicy
      */
     public function update(User $user, Equipo $equipo): bool
     {
-        return $user->id === $equipo->user_id;
+        // El propietario puede actualizar
+        if ($user->id === $equipo->user_id) {
+            return true;
+        }
+        
+        // Los usuarios compartidos con permisos de edición también pueden actualizar
+        $usuarioCompartido = $equipo->usuariosCompartidos()->where('user_id', $user->id)->first();
+        if ($usuarioCompartido && $usuarioCompartido->pivot->can_edit) {
+            return true;
+        }
+        
+        return false;
     }
 
     /**

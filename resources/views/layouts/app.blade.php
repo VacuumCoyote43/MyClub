@@ -30,8 +30,63 @@
         <link rel="stylesheet" href="{{ asset('css/football-theme.css') }}">
         
         @stack('styles')
+        
+        <!-- Loader Animations -->
+        <style>
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes pulse {
+                0%, 100% {
+                    transform: scale(1);
+                }
+                50% {
+                    transform: scale(1.05);
+                }
+            }
+            
+            @keyframes spin {
+                0% {
+                    transform: rotate(0deg);
+                }
+                100% {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            .page-loader.hidden {
+                opacity: 0;
+                visibility: hidden;
+            }
+        </style>
 </head>
 <body class="d-flex flex-column min-vh-100">
+    <!-- Loader -->
+    <div id="page-loader" class="page-loader" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%); display: flex; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.5s ease-out, visibility 0.5s ease-out;">
+        <div class="loader-content" style="text-align: center; color: white; animation: fadeInUp 0.8s ease-out;">
+            <div class="loader-logo" style="margin-bottom: 2rem; animation: pulse 2s infinite;">
+                <x-logo size="horizontal" height="40" />
+            </div>
+            <div class="loader-spinner" style="margin-bottom: 1.5rem;">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem; border-width: 0.3rem; border-color: rgba(255, 255, 255, 0.3); border-right-color: white; animation: spin 1s linear infinite;">
+                    <span class="visually-hidden">Cargando...</span>
+                </div>
+            </div>
+            <div class="loader-text">
+                <p class="mb-0" style="font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; color: white;">Cargando MyClub...</p>
+                <small style="color: rgba(255, 255, 255, 0.8); font-size: 0.9rem;">Gestión de Plantillas de Fútbol</small>
+            </div>
+        </div>
+    </div>
+
     <div id="app" class="d-flex flex-column flex-grow-1">
         <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
             <div class="container">
@@ -106,7 +161,7 @@
                                     <i class="fas fa-chevron-down dropdown-arrow"></i>
                                 </a>
 
-                                <div class="dropdown-menu dropdown-menu-end modern-user-menu" aria-labelledby="navbarDropdown">
+                                <div class="dropdown-menu dropdown-menu-end modern-user-menu" style="max-height: 80vh; overflow-y: auto;" aria-labelledby="navbarDropdown">
                                     <div class="user-menu-header">
                                         <div class="user-info">
                                             <div class="user-avatar-large">
@@ -168,6 +223,102 @@
                                     
                                     <div class="dropdown-divider"></div>
                                     
+        <div class="menu-section">
+            <h6 class="menu-section-title">
+                <i class="fas fa-trophy me-2"></i>Competiciones
+            </h6>
+            <a class="dropdown-item modern-item" href="{{ route('entrenador.competiciones.index') }}">
+                <div class="item-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <div class="item-content">
+                    <span class="item-title">Mis Competiciones</span>
+                    <small class="item-description">Ver competiciones</small>
+                </div>
+            </a>
+            <a class="dropdown-item modern-item" href="{{ route('entrenador.competiciones.calendario') }}">
+                <div class="item-icon">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <div class="item-content">
+                    <span class="item-title">Calendario</span>
+                    <small class="item-description">Ver partidos</small>
+                </div>
+            </a>
+        </div>
+
+        <div class="menu-section">
+            <h6 class="menu-section-title">
+                <i class="fas fa-chart-bar me-2"></i>Estadísticas
+            </h6>
+            <a class="dropdown-item modern-item" href="{{ route('stats.dashboard') }}">
+                <div class="item-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <div class="item-content">
+                    <span class="item-title">Dashboard</span>
+                    <small class="item-description">Ver estadísticas</small>
+                </div>
+            </a>
+        </div>
+                                    
+                                    @if(Auth::user()->isAdmin())
+                                        <div class="dropdown-divider"></div>
+                                        
+                                        <div class="menu-section">
+                                            <h6 class="menu-section-title">
+                                                <i class="fas fa-cogs me-2"></i>Administración
+                                            </h6>
+                                            <a class="dropdown-item modern-item" href="{{ route('admin.users.index') }}">
+                                                <div class="item-icon">
+                                                    <i class="fas fa-users-cog"></i>
+                                                </div>
+                                                <div class="item-content">
+                                                    <span class="item-title">Gestión de Usuarios</span>
+                                                    <small class="item-description">Administrar usuarios</small>
+                                                </div>
+                                            </a>
+                <a class="dropdown-item modern-item" href="{{ route('admin.database.index') }}">
+                    <div class="item-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="item-content">
+                        <span class="item-title">Gestor de Base de Datos</span>
+                        <small class="item-description">Administrar tablas y registros</small>
+                    </div>
+                </a>
+                <a class="dropdown-item modern-item" href="{{ route('admin.artisan.index') }}">
+                    <div class="item-icon">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div class="item-content">
+                        <span class="item-title">Panel de Comandos</span>
+                        <small class="item-description">Ejecutar comandos Artisan</small>
+                    </div>
+                </a>
+                <a class="dropdown-item modern-item" href="{{ route('admin.competiciones.index') }}">
+                    <div class="item-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="item-content">
+                        <span class="item-title">Competiciones</span>
+                        <small class="item-description">Gestionar competiciones</small>
+                    </div>
+                </a>
+                                            <a class="dropdown-item modern-item" href="{{ route('logs.index') }}">
+                                                <div class="item-icon">
+                                                    <i class="fas fa-file-alt"></i>
+                                                </div>
+                                                <div class="item-content">
+                                                    <span class="item-title">Log Viewer</span>
+                                                    <small class="item-description">Ver logs del sistema</small>
+                                                </div>
+                                            </a>
+                                        </div>
+                                    @endif
+                                    
+                                    <div class="dropdown-divider"></div>
+                                    
                                     <div class="menu-section">
                                         <h6 class="menu-section-title">
                                             <i class="fas fa-cog me-2"></i>Configuración
@@ -193,8 +344,7 @@
                                     </div>
                                     
                                     <div class="dropdown-divider"></div>
-                                    
-                                    <div class="menu-section">
+                                    <div class="menu-section" style="position: sticky; bottom: 0; background: white; z-index: 20;">
                                         <a class="dropdown-item modern-item logout-item" href="{{ route('logout') }}"
                                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                             <div class="item-icon logout-icon">
@@ -289,7 +439,7 @@
                         @yield('sidebar')
                     </div>
                 @else
-                    <div class="container flex-grow-1 d-flex flex-column">
+                    <div class="container-fluid flex-grow-1 d-flex flex-column">
                         <div class="flex-grow-1">
                             @yield('content')
                         </div>
@@ -305,12 +455,12 @@
                         <div class="col-md-6">
                             <div class="d-flex align-items-center">
                                 <x-logo size="footer" height="25" class="me-2" />
-                                <span class="text-muted">Gestión de Plantillas de Fútbol</span>
+                                <span class="text-white  ">Gestión de Plantillas de Fútbol</span>
                             </div>
                         </div>
                         <div class="col-md-6 text-md-end">
                             <p class="mb-0">
-                               Desarrollado por VacuumCoyote43 <a href="http://github.com/VacuumCoyote43" target="_blank"><i class="fab fa-github"></i></a>
+                               Desarrollado por VacuumCoyote43 <a href="http://github.com/VacuumCoyote43" class="text-white" target="_blank"><i class="fab fa-github"></i></a>
                             </p>
                         </div>
                     </div>
@@ -686,5 +836,79 @@
         }
     }
     </style>
+
+    <!-- Bootstrap JS -->
+    
+    <!-- Loader Script -->
+    <script>
+        // Ocultar loader cuando la página esté completamente cargada
+        window.addEventListener('load', function() {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                // Añadir clase hidden para la transición
+                loader.classList.add('hidden');
+                
+                // Remover completamente después de la transición
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            }
+        });
+
+        // Ocultar loader después de un tiempo máximo (fallback)
+        setTimeout(function() {
+            const loader = document.getElementById('page-loader');
+            if (loader && !loader.classList.contains('hidden')) {
+                loader.classList.add('hidden');
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            }
+        }, 3000);
+
+        // Función para mostrar loader programáticamente
+        function showLoader() {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.style.display = 'flex';
+                loader.classList.remove('hidden');
+            }
+        }
+
+        // Función para ocultar loader programáticamente
+        function hideLoader() {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.classList.add('hidden');
+                setTimeout(function() {
+                    loader.style.display = 'none';
+                }, 500);
+            }
+        }
+
+        // Interceptar navegación para mostrar loader
+        document.addEventListener('DOMContentLoaded', function() {
+            // Interceptar clicks en enlaces
+            document.addEventListener('click', function(e) {
+                const link = e.target.closest('a');
+                if (link && link.href && !link.href.includes('#') && !link.target) {
+                    // Solo mostrar loader para navegación interna
+                    if (link.href.includes(window.location.hostname)) {
+                        showLoader();
+                    }
+                }
+            });
+
+            // Interceptar formularios
+            document.addEventListener('submit', function(e) {
+                const form = e.target;
+                if (form.tagName === 'FORM' && form.method.toLowerCase() === 'post') {
+                    showLoader();
+                }
+            });
+        });
+    </script>
+    
+    @stack('scripts')
 </body>
 </html>

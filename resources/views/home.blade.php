@@ -37,25 +37,25 @@
     <div class="row mb-4">
         <x-stats-card 
             title="Equipos" 
-            :value="Auth::user()->equipos()->count()" 
+            :value="$totalEquipos" 
             icon="fas fa-shield-alt" 
             color="primary" 
         />
         <x-stats-card 
             title="Jugadores" 
-            :value="Auth::user()->equipos()->withCount('jugadores')->get()->sum('jugadores_count')" 
+            :value="$totalJugadores" 
             icon="fas fa-users" 
             color="success" 
         />
         <x-stats-card 
             title="Plantillas" 
-            :value="Auth::user()->equipos()->withCount('plantillas')->get()->sum('plantillas_count')" 
+            :value="$totalPlantillas" 
             icon="fas fa-clipboard-list" 
             color="warning" 
         />
         <x-stats-card 
             title="Plantillas Activas" 
-            :value="Auth::user()->equipos()->withCount(['plantillas' => function($query) { $query->where('activa', true); }])->get()->sum('plantillas_count')" 
+            :value="$totalPlantillasActivas" 
             icon="fas fa-star" 
             color="info" 
         />
@@ -75,24 +75,24 @@
         />
         <x-quick-action 
             title="Agregar Jugador" 
-            :description="Auth::user()->equipos()->count() > 0 ? (Auth::user()->equipos()->count() == 1 ? 'Agrega jugadores a tu equipo' : 'Selecciona un equipo para agregar jugadores') : 'Primero crea un equipo'" 
+            :description="$totalEquipos > 0 ? ($totalEquipos == 1 ? 'Agrega jugadores a tu equipo' : 'Selecciona un equipo para agregar jugadores') : 'Primero crea un equipo'" 
             icon="fas fa-user-plus" 
             color="success" 
-            :url="Auth::user()->equipos()->count() > 0 ? (Auth::user()->equipos()->count() == 1 ? route('equipos.jugadores.index', Auth::user()->equipos()->first()) : route('equipos.index')) : route('equipos.create')" 
-            :disabled="Auth::user()->equipos()->count() == 0" 
+            :url="$totalEquipos > 0 ? ($totalEquipos == 1 ? route('equipos.jugadores.index', $equipos->first()) : route('equipos.index')) : route('equipos.create')" 
+            :disabled="$totalEquipos == 0" 
         />
         <x-quick-action 
             title="Nueva Plantilla" 
-            :description="Auth::user()->equipos()->count() > 0 ? (Auth::user()->equipos()->count() == 1 ? 'Crea una alineación para tu equipo' : 'Selecciona un equipo para crear plantillas') : 'Primero crea un equipo'" 
+            :description="$totalEquipos > 0 ? ($totalEquipos == 1 ? 'Crea una alineación para tu equipo' : 'Selecciona un equipo para crear plantillas') : 'Primero crea un equipo'" 
             icon="fas fa-clipboard-list" 
             color="warning" 
-            :url="Auth::user()->equipos()->count() > 0 ? (Auth::user()->equipos()->count() == 1 ? route('equipos.plantillas.index', Auth::user()->equipos()->first()) : route('equipos.index')) : route('equipos.create')" 
-            :disabled="Auth::user()->equipos()->count() == 0" 
+            :url="$totalEquipos > 0 ? ($totalEquipos == 1 ? route('equipos.plantillas.index', $equipos->first()) : route('equipos.index')) : route('equipos.create')" 
+            :disabled="$totalEquipos == 0" 
         />
     </div>
 
     <!-- Mis Equipos -->
-    @if(Auth::user()->equipos()->count() > 0)
+    @if($totalEquipos > 0)
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -104,7 +104,7 @@
                     </div>
                     <div class="card-body">
                         <div class="row">
-                            @foreach(Auth::user()->equipos()->limit(3)->get() as $equipo)
+                            @foreach($equipos->take(3) as $equipo)
                                 <x-equipo-card :equipo="$equipo" />
                             @endforeach
                         </div>

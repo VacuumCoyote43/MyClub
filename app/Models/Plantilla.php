@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Plantilla extends Model
 {
@@ -35,6 +36,22 @@ class Plantilla extends Model
     public function equipo(): BelongsTo
     {
         return $this->belongsTo(Equipo::class);
+    }
+
+    /**
+     * Relación con los partidos que usaron esta plantilla
+     */
+    public function partidos(): HasMany
+    {
+        return $this->hasMany(Partido::class);
+    }
+
+    /**
+     * Relación con el historial de la plantilla
+     */
+    public function historial(): HasMany
+    {
+        return $this->hasMany(PlantillaHistorial::class);
     }
 
     /**
