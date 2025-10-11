@@ -32,7 +32,7 @@
 
                 <div class="card-body">
                     <div class="text-center mb-4">
-                        <img src="{{ $equipo->escudo_base64 }}" alt="Escudo actual" 
+                        <img src="{{ $equipo->escudo_url }}" alt="Escudo actual" 
                              class="img-fluid rounded" style="max-height: 150px;">
                         <p class="text-muted small mt-2">Escudo actual</p>
                     </div>

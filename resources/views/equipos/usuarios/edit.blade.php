@@ -26,7 +26,7 @@
                     <div class="row align-items-center">
                         <div class="col-md-8">
                             <div class="d-flex align-items-center">
-                                <img src="{{ $equipo->escudo_base64 }}" alt="{{ $equipo->nombre }}" 
+                                <img src="{{ $equipo->escudo_url }}" alt="{{ $equipo->nombre }}" 
                                      class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
                                 <div>
                                     <h1 class="display-6 mb-2 fw-bold">Editar Usuario</h1>
